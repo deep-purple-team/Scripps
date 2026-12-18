@@ -1,0 +1,79 @@
+{
+  "title": "General Surgical Risks",
+  "sections": [
+    {
+      "heading": "About Risks",
+      "content": "All surgeries have some degree of risk. The care team will use its expertise and knowledge to avoid complications whenever possible. Most complications extend the recovery period rather than permanently affecting the final result."
+    },
+    {
+      "heading": "Normal Symptoms",
+      "items": [
+        {
+          "name": "Swelling and Bruising",
+          "description": "Moderate swelling and bruising are normal. Severe swelling or bruising may indicate bleeding or infection."
+        },
+        {
+          "name": "Discomfort and Pain",
+          "description": "Mild to moderate discomfort is normal. If severe pain is not relieved by medication, call myProviderPhoneNumber."
+        },
+        {
+          "name": "Crusting Along Incision Lines",
+          "description": "Usually treated with antibiotic ointment."
+        },
+        {
+          "name": "Numbness",
+          "description": "Sensation generally returns over 2–3 months as nerve endings heal."
+        },
+        {
+          "name": "Itching",
+          "description": "Itching and occasional electrical sensations may occur as nerve endings heal."
+        },
+        {
+          "name": "Inflammation and Infection",
+          "description": "May require antibiotic ointment, oral antibiotics, or drainage."
+        }
+      ]
+    },
+    {
+      "heading": "Common Risks",
+      "items": [
+        {
+          "name": "Hematoma",
+          "description": "Blood collection under the skin; larger hematomas may require aspiration, drainage, or surgery."
+        },
+        {
+          "name": "Redness of Scars",
+          "description": "New scars are commonly red, dark pink, or purple. Scars may appear worse before improving."
+        },
+        {
+          "name": "Thick, Wide, or Depressed Scars",
+          "description": "May require steroid injection, silicone sheeting, or revision surgery."
+        },
+        {
+          "name": "Wound Separation or Delayed Healing",
+          "description": "May occur due to inflammation, infection, tension, poor circulation, smoking, or external pressure."
+        },
+        {
+          "name": "Sensitivity or Allergy",
+          "description": "Reactions to soaps, ointments, tape, or sutures may occur."
+        },
+        {
+          "name": "Increased Risk for Smokers",
+          "description": "Smoking increases the risk of skin loss and poor healing."
+        },
+        {
+          "name": "Injury to Deeper Structures",
+          "description": "Blood vessels, nerves, or muscles may rarely be injured."
+        }
+      ]
+    },
+    {
+      "heading": "Rarer Complications",
+      "content": "Rare but serious complications include pulmonary embolism, severe medication reactions, cardiac arrhythmia, heart attack, and hyperthermia. Failure to disclose pertinent medical information may cause serious problems during surgery."
+    },
+    {
+      "heading": "Unsatisfactory Results and Revision Surgery",
+      "content": "Procedures are performed to improve a condition, problem, or appearance, but results may not always be acceptable to the patient or surgeon. Asymmetry, poor healing, or dissatisfaction may require secondary treatment or revisional surgery. Rarely, problems may be permanent."
+    }
+  ]
+}

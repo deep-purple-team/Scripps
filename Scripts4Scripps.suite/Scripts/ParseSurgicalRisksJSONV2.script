@@ -1,0 +1,126 @@
+params myIDs
+
+put JSONValue(file ResourcePath("mySpecificSurgicalRisks.json")) into mySpecificSurgicalRisksJSON
+put JSONValue(file ResourcePath("mySpecificPostOperativeInstructions.json")) into mySpecificPostOperativeInstructionsJSON
+put JSONValue(file ResourcePath("mySpecificAsYouHealInstructions.json")) into mySpecificAsYouHealInstructionsJSON
+
+delete global mySpecificRiskBlock
+delete global mySpecificInstructionsBlock
+delete global mySpecificAsYouHealBlock
+
+-- put ("001", "002") into mySpecificSurgicalRisksIDs
+
+repeat with each item myCurrentID of myIDs
+	
+	Log "Specific surgical risks block starts for ID:" && myCurrentID
+
+	put each item of mySpecificSurgicalRisksJSON.sections where each's ID is myCurrentID into myCurrentSpecificRisk
+	put each item of myCurrentSpecificRisk.subsections where each's risks is not empty into mySpecificRisksWithRisks
+	
+	put !<<<section class="page"> >> & newline after global mySpecificRiskBlock
+	put !<<<h2>Specific Surgical Risks</h2> >> & newline after global mySpecificRiskBlock
+	put the number of items of mySpecificRisksWithRisks.risks into myRiskCounter
+
+	repeat with each item myCurrentRisk of mySpecificRisksWithRisks.risks
+		if repeatindex() = 1 then
+			put !<<<div class="instruction"> >> & newline after global mySpecificRiskBlock
+			put !"<strong>[[mySpecificRisksWithRisks.proceduretitle]]</strong>" & newline after global mySpecificRiskBlock
+			put !<<<div><span class="detailtitle">[[myCurrentRisk.title]]</span> [[myCurrentRisk.description]]</div></div> >> & newline after global mySpecificRiskBlock
+		else if myCurrentRisk.title begins with "Alternatives" then
+			put !<<<div class="instruction"> >> & newline after global mySpecificRiskBlock
+			put !"<strong>Alternative</strong>" & newline after global mySpecificRiskBlock
+			put !<<<div><span class="detailtitle">[[myCurrentRisk.title]]</span> [[myCurrentRisk.description]]</div></div> >> & newline after global mySpecificRiskBlock
+			exit repeat
+		else
+			put !<<<div class="instruction"> >> & newline after global mySpecificRiskBlock
+			put !"<strong>&nbsp;</strong>" & newline after global mySpecificRiskBlock
+			put !<<<div><span class="detailtitle">[[myCurrentRisk.title]]</span> [[myCurrentRisk.description]]</div></div> >> & newline after global mySpecificRiskBlock
+		end if
+		put "There are this many lines in the block" && the number of lines of global mySpecificRiskBlock
+		
+		if repeatindex() rem 6 = 0 then
+			put !<<</section> >> & newline after global mySpecificRiskBlock
+			put !<<<section class="page"> >> & newline after global mySpecificRiskBlock
+		end if
+	end repeat
+
+	put !<<</section> >> & newline after global mySpecificRiskBlock
+
+	put -
+
+	Log "Specific post operative block starts for ID:" && myCurrentID
+
+	put each item of mySpecificPostOperativeInstructionsJSON.sections where each's ID is myCurrentID into myCurrentSpecificRisk
+	put each item of myCurrentSpecificRisk.subsections where each's risks is not empty into mySpecificRisksWithRisks
+	put the number of items of mySpecificRisksWithRisks.risks into myRiskCounter
+
+	put !<<<section class="page"> >> & newline after global mySpecificInstructionsBlock
+	put !<<<h2>Specific Post Operative Instructions</h2> >> & newline after global mySpecificInstructionsBlock
+	
+	repeat with each item myCurrentRisk of mySpecificRisksWithRisks.risks
+		if repeatindex() = 1 then
+			put !<<<div class="instruction"> >> & newline after global mySpecificInstructionsBlock
+			put !"<strong>[[mySpecificRisksWithRisks.title]]</strong>" & newline after global mySpecificInstructionsBlock
+			put !<<<div><span class="detailtitle">[[myCurrentRisk.title]]</span> [[myCurrentRisk.description]]</div></div> >> & newline after global mySpecificInstructionsBlock
+		else if myCurrentRisk.title begins with "Alternatives" then
+			put !<<<div class="instruction"> >> & newline after global mySpecificInstructionsBlock
+			put !"<strong>Alternative</strong>" & newline after global mySpecificInstructionsBlock
+			put !<<<div><span class="detailtitle">[[myCurrentRisk.title]]</span> [[myCurrentRisk.description]]</div></div> >> & newline after global mySpecificInstructionsBlock
+			exit repeat
+		else
+			put !<<<div class="instruction"> >> & newline after global mySpecificInstructionsBlock
+			put !"<strong>&nbsp;</strong>" & newline after global mySpecificInstructionsBlock
+			put !<<<div><span class="detailtitle">[[myCurrentRisk.title]]</span> [[myCurrentRisk.description]]</div></div> >> & newline after global mySpecificInstructionsBlock
+		end if
+		if repeatindex() rem 6 = 0 then
+			put !<<</section> >> & newline after global mySpecificInstructionsBlock
+			put !<<<section class="page"> >> & newline after global mySpecificInstructionsBlock
+		end if
+
+	end repeat
+
+	put !<<</section> >> & newline after global mySpecificInstructionsBlock
+
+	put -
+
+	Log "Specific as you heal block starts for ID:" && myCurrentID
+
+	put each item of mySpecificAsYouHealInstructionsJSON.sections where each's ID is myCurrentID into myCurrentSpecificRisk
+	put each item of myCurrentSpecificRisk.subsections where each's risks is not empty into mySpecificRisksWithRisks
+	put the number of items of mySpecificRisksWithRisks.risks into myRiskCounter
+
+	put !<<<section class="page"> >> & newline after global mySpecificAsYouHealBlock
+	put !<<<h2>Specific As You Heal Instructions</h2> >> & newline after global mySpecificAsYouHealBlock
+	
+	repeat with each item myCurrentRisk of mySpecificRisksWithRisks.risks
+		if repeatindex() = 1 then
+			put !<<<div class="instruction"> >> & newline after global mySpecificAsYouHealBlock
+			put !"<strong>[[mySpecificRisksWithRisks.title]]</strong>" & newline after global mySpecificAsYouHealBlock
+			put !<<<div><span class="detailtitle">[[myCurrentRisk.title]]</span> [[myCurrentRisk.description]]</div></div> >> & newline after global mySpecificAsYouHealBlock
+		else if myCurrentRisk.title begins with "Alternatives" then
+			put !<<<div class="instruction"> >> & newline after global mySpecificAsYouHealBlock
+			put !"<strong>Alternative</strong>" & newline after global mySpecificAsYouHealBlock
+			put !<<<div><span class="detailtitle">[[myCurrentRisk.title]]</span> [[myCurrentRisk.description]]</div></div> >> & newline after global mySpecificAsYouHealBlock
+			exit repeat
+		else
+			put !<<<div class="instruction"> >> & newline after global mySpecificAsYouHealBlock
+			put !"<strong>&nbsp;</strong>" & newline after global mySpecificAsYouHealBlock
+			put !<<<div><span class="detailtitle">[[myCurrentRisk.title]]</span> [[myCurrentRisk.description]]</div></div> >> & newline after global mySpecificAsYouHealBlock
+		end if
+		if repeatindex() rem 6 = 0 then
+			put !<<</section> >> & newline after global mySpecificAsYouHealBlock
+			put !<<<section class="page"> >> & newline after global mySpecificAsYouHealBlock
+		end if
+	end repeat
+
+	put !<<</section> >> & newline after global mySpecificAsYouHealBlock
+	
+	put -
+
+end repeat
+
+put global mySpecificRiskBlock
+put global mySpecificInstructionsBlock
+put global mySpecificAsYouHealBlock
+
+

@@ -1,0 +1,74 @@
+{
+  "sections": [
+    {
+      "id": "001",
+      "subsections": [
+        {
+          "title": "Breast Augmentation",
+          "risks": [
+            {
+              "title": "Dressing",
+              "description": "Dr. myProviderLastName and his staff will advise you how long they wish the dressing left in place. Once the dressing is removed (or falls off) keep the incision and surrounding skin clean with soap and water. Getting the incision wet DOES NO HARM! A light application of antibiotic ointment to the incision (such as Bacitracin or equivalent) for several days after surgery is advised."
+            },
+            {
+              "title": "Avoid Injury",
+              "description": "Direct injury, stretch and tension to the new wound can break the sutures and pull the wound edges apart. Use common sense when planning activities."
+            },
+            {
+              "title": "Bleeding",
+              "description": "If excessive bleeding occurs, apply direct pressure for 10-20 minutes. If control is achieved, no other immediate treatment is necessary. If bleeding persists, call the office at myProviderPhoneNumber."
+            },
+            {
+              "title": "Ice Packs",
+              "description": "Ice (cold) can relieve discomfort and reduce swelling. Intermittent application of an ice bag, a soft pack of frozen peas, etc. can be helpful."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "002",
+      "subsections": [
+        {
+          "title": "Excision of Skin Tumors & Cysts",
+          "risks": [
+            {
+              "title": "Clean the Site",
+              "description": " After removing the initial bandage (usually at 24 hours), gently clean the area with mild soap and water (or cooled boiled water/saline). Avoid harsh agents like hydrogen peroxide, alcohol, or iodine unless specifically advised by your doctor. Pat the area dry with clean gauze—do not rub."
+            },
+            {
+              "title": "Keep It Moist",
+              "description": " Apply a thin layer of plain petroleum jelly (such as Vaseline or Aquaphor) using a clean cotton swab. Plain petrolatum is usually preferred over antibiotic ointments to lower the risk of local skin allergies."
+            },
+            {
+              "title": "Re-bandage",
+              "description": "Cover the site with a clean, non-stick bandage (such as Telfa) secured with paper tape, or a standard sterile Band-Aid. Repeat this cleaning and dressing routine once or twice daily until the stitches are removed or the wound heals."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "003",
+      "subsections": [
+        {
+          "title": "Fat Grafting (Fat Transfer)",
+          "risks": [
+            {
+              "title": "Donor Site",
+              "description": "A small donor area requires no specific treatment. The bruising will gradually disappear over a several week period. If the donor site is larger, and tape has been placed over the area suctioned. Leave the tape in place for 3-4 days and then remove it while you are in the shower or bath. If a compression garment has been placed, you may remove it temporarily for comfort or laundering. Dr. myProviderLastName or the nursing staff will give you further directions."
+            },
+            {
+              "title": "Recipient Site",
+              "description": "The area of fat injection will be swollen and tender, and you may have some bruising. As the swelling decreases, gentle finger massage will help. You may have very small sutures at the injection sites, which Dr. myProviderLastName or a nurse will need to remove 5 or 6 days after surgery."
+            },
+            {
+              "title": "Showeriing and Bathing",
+              "description": "You may shower or bathe the following day. Soap and water will not harm either operative site."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+﻿global mySpecificRiskBlock,mySpecificInstructionsBlock,mySpecificAsYouHealBlock
+
+set myConnectionString to {type:"Excel", file:ResourcePath("Plastic_consents.xlsx"),writeable:yes}
+put the number of records of myConnectionString into recordCount
+log "The number of records in this spreadsheet is" && recordCount
+
+repeat with each item myCurrentRecord in (the records of myConnectionString) by reference
+	--repeat with each item myCurrentRecord of (each of the records of myConnectionString) by reference
+	// Populates specific surgical risk, specific post operative instructions, and specific as you heal instructions
+	if myCurrentRecord.readyforprint is false then next repeat
+	set myIDList to []
+	insert myCurrentRecord.RiskFactorID1 into myIDList
+	if myCurrentRecord.RiskFactorID2 is not empty then insert myCurrentRecord.RiskFactorID2 after myIDList
+	log "My ID List is:" && myIDList
+	run "ParseSurgicalRisksJSONV2" myIDList
+	
+	// Creates a property list of the values in the current record to be used for replacement in the template
+	// The property name is the same as the placeholder in the template, and the value is the value from the record
+	put {
+		myProposedSurgery: myCurrentRecord.ProposedSurgery,
+		myProcedureTitle1: myCurrentRecord.RiskFactor1,
+		myProcedureTitle2: myCurrentRecord.RiskFactor2,
+		myProcedureSubtitle2: myCurrentRecord.ProcedureSubtitle2,
+		myPatientName: myCurrentRecord.PatientFirstName && myCurrentRecord.PatientLastName,
+		myProcedureDate: myCurrentRecord.ProcedureDate,
+		myProviderNameAndTitle: myCurrentRecord.ProviderNameAndTitle,
+		myProviderFirstName: myCurrentRecord.ProviderFirstName,
+		myProviderLastName: myCurrentRecord.ProviderLastName,
+		myProviderStreetAddress: myCurrentRecord.ProviderStreetAddress,
+		myProviderCSZ: myCurrentRecord.ProviderCSZ,
+		myProviderPhoneNumber: myCurrentRecord.ProviderPhone,
+		myProviderPronoun1: item 1 of (myCurrentRecord.ProviderPronoun split by "|"), -- the pronouns are stored in the spreadsheet as a single string separated by a pipe character, so we split the string into a list and take the first item for the first pronoun
+		myProviderPronoun2: item 2 of (myCurrentRecord.ProviderPronoun split by "|") -- the pronouns are stored in the spreadsheet as a single string separated by a pipe character, so we split the string into a list and take the second item for the second pronoun
+	} into myReplacementList
+	
+	put {
+		mySpecificRiskBlock: mySpecificRiskBlock,
+		mySpecificInstructionsBlock: mySpecificInstructionsBlock,
+		mySpecificAsYouHealBlock: mySpecificAsYouHealBlock
+	} into myReplacementBlocksList
+	
+	
+	Log "Creating a pre operative packet for" && myCurrentRecord.PatientFirstName && myCurrentRecord.PatientLastName
+	put trimall(merge("Consent form for [[myCurrentRecord.PatientFirstName]] [[myCurrentRecord.PatientLastName]]_[[myCurrentRecord.ProcedureDate]]_Part1.html"),"*/<>") into myPart1FileName -- creates a filename that is safe for the filesystem by removing any characters that are not allowed in filenames
+	put trimall(merge("Consent form for [[myCurrentRecord.PatientFirstName]] [[myCurrentRecord.PatientLastName]]_[[myCurrentRecord.ProcedureDate]]_Part2.html"),"*/<>") into myPart2FileName -- creates a filename that is safe for the filesystem by removing any characters that are not allowed in filenames
+	put trimall(merge("Consent form for [[myCurrentRecord.PatientFirstName]] [[myCurrentRecord.PatientLastName]]_[[myCurrentRecord.ProcedureDate]].pdf"),"*/<>") into myOutputFileName -- creates a filename that is safe for the filesystem by removing any characters that are not allowed in filenames
+	
+	
+	put file ResourcePath("Pre-opPacketPart1V2_template.html") into myPart1TempFile -- loads the template file into a variable to be used for replacement
+	put file ResourcePath("Pre-opPacketPart2V2_template.html") into myPart2TempFile -- loads the template file into a variable to be used for replacement
+	
+	replace every instance of "mySpecificRiskBlock" in myPart1TempFile with mySpecificRiskBlock
+	replace every instance of "mySpecificRiskBlock" in myPart2TempFile with mySpecificRiskBlock
+	replace every instance of "mySpecificInstructionsBlock" in myPart1TempFile with mySpecificInstructionsBlock
+	replace every instance of "mySpecificInstructionsBlock" in myPart2TempFile with mySpecificInstructionsBlock
+	replace every instance of "mySpecificAsYouHealBlock" in myPart1TempFile with mySpecificAsYouHealBlock
+	replace every instance of "mySpecificAsYouHealBlock" in myPart2TempFile with mySpecificAsYouHealBlock
+	
+	// Replaces the placeholders in the template with the values from the current record
+	repeat with each myCurrentReplacement in the keys of myReplacementList
+		log "Now replacing" && myReplacementList.(myCurrentReplacement)
+		put -
+		replace every instance of myCurrentReplacement in myPart1TempFile with myReplacementList.(myCurrentReplacement)
+		replace every instance of myCurrentReplacement in myPart2TempFile with myReplacementList.(myCurrentReplacement)
+	end repeat
+	
+	// Replaces the placeholders in the template with the values from the current record
+	(* 	repeat with each myCurrentReplacement in the keys of myReplacementBlocksList
+		log "Now replacing" && myReplacementBlocksList.(myCurrentReplacement)
+		put -
+		replace every instance of myCurrentReplacement in myPart1TempFile with myReplacementList.(myCurrentReplacement)
+		replace every instance of myCurrentReplacement in myPart2TempFile with myReplacementList.(myCurrentReplacement)
+	end repeat *)
+	
+	
+	
+	
+	
+	// Saves the modified template as a new HTML file with a unique filename based on the current record's values
+	put myPart1TempFile into file ResourcePath(myPart1FileName)
+	put myPart2TempFile into file ResourcePath(myPart2FileName)
+	
+	Run "GenerateBookletPDF" myPart1FileName, myPart2FileName, myOutputFileName
+	
+	put "generated" into myCurrentRecord.status
+	
+end repeat
+
+

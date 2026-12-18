@@ -7,6 +7,8 @@ Click (Text:"Type text to find", caseSensitive:"Yes", WaitFor:5)
 
 Put ["Test Test","Salvatore Pacella, M.D., M.B.A, F.A.C.S.","Salvatore J. Pacella, M.D., M.B.A, F.A.C.S.","4/6/2026"] into myTextToReplaceList
 
+
+
 Repeat with each item myCurrentSearchTerm of myTextToReplaceList
 	TypeText myCurrentSearchTerm,Tab
 	Click (Text:"Type text to replace", caseSensitive:"Yes", WaitFor:5)

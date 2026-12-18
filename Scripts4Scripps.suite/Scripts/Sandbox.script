@@ -1,0 +1,32 @@
+// This script is used to parse the surgical risks from the Pre-op Packet Part 2 V2 HTML file and store them in global variables for later use.
+Run ParseSurgicalRisks
+
+replace every instance of myGeneralRiskBlock in file ResourcePath("Pre-opPacketPart2V2.html") with global myGeneralRiskBlock
+
+
+replace every instance of mySpecificRiskBlock in file ResourcePath("Pre-opPacketPart2V2.html") with global mySpecificRiskBlock
+
+Run "GenerateBookletPDF" "Pre-opPacketPart1.html", "Pre-opPacketPart2.html", "foo.pdf"
+
+              //to ReadAndStoreData (SIName)
+              //set MyExcelFile to Workbook(ResourcePath("ADTDataFile.xlsx"))
+
+put ResourcePath() into global FilePath
+put "ConsentForms.xlsx" into global DataFile
+
+put Global FilePath&"/"& Global DataFile into myFullFilePath
+put "My full file path is" && myFullFilePath
+
+set MyExcelFile to Workbook(Global FilePath&"/"& Global DataFile) //,writable:yes)
+set worksheet1 to MyExcelFile.Worksheet("Sheet1")
+              
+set Cell(Worksheet1, "d2") to Global LaunchAppBar
+set Cell(Worksheet1, "e2") to Global LaunchPowerChart
+set Cell(Worksheet1, "f2") to Global LaunchRevCycle
+Log "The value of AppBar Launch is "& Cell(Worksheet1, "d2")
+Log "The value of PowerChart Launch is "&Cell(Worksheet1, "e2")
+Log "The value of RevCycle Launch is "&Cell(Worksheet1, "f2")
+
+
+
+              

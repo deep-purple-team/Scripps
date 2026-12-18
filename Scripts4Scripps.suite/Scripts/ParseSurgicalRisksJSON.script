@@ -1,0 +1,46 @@
+put JSONValue(file ResourcePath("GeneralSurgicalRisks.json")) into myGeneralSurgicalRisksJSON
+
+put !"<h2>General Surgical Risks</h2>" & newline after global myGeneralRiskBlock
+put !"<div class=" & quote & !"instruction"  & quote !">" & newline after global myGeneralRiskBlock
+
+repeat with each item myCurrentGeneralRisk of myGeneralSurgicalRisksJSON.sections
+	
+	if myCurrentGeneralRisk.content is not empty then
+		put !"<strong>[[myCurrentGeneralRisk.heading]]</strong>" & newline after global myGeneralRiskBlock
+		put !"<div>[[myCurrentGeneralRisk.content]]</div>" & newline after global myGeneralRiskBlock
+	else
+		put !"<h2>[[myCurrentGeneralRisk.heading]]</h2>" & newline after global myGeneralRiskBlock
+		put !"<ul>" & newline after global myGeneralRiskBlock
+		repeat with each myCurrentRisk of myCurrentGeneralRisk.items
+			put !"<li><p><strong>[[myCurrentRisk.name]]:</strong> [[myCurrentRisk.description]]</p></li>" & newline after global myGeneralRiskBlock
+		end repeat
+		put !"</ul>" & newline after global myGeneralRiskBlock
+	end if
+
+end repeat
+
+put global myGeneralRiskBlock
+
+put JSONValue(file ResourcePath("mySpecificSurgicalRisks.json")) into mySpecificSurgicalRisksJSON
+
+put ("001", "002") into mySpecificSurgicalRisksIDs
+
+put !"<h1>Specific Surgical Risks</h1>" & newline after global mySpecificRiskBlock
+
+repeat with each item myCurrentSpecificSurgicalRiskID of mySpecificSurgicalRisksIDs
+	put each item of mySpecificSurgicalRisksJSON.sections where each's ID is myCurrentSpecificSurgicalRiskID into myCurrentSpecificRisk
+	put each item of myCurrentSpecificRisk.subsections where each's risks is not empty into mySpecificRisksWithRisks
+	put !"<h2>[[mySpecificRisksWithRisks.title]]</h2>" & newline after global mySpecificRiskBlock
+
+	repeat with each item myCurrentRisk of mySpecificRisksWithRisks.risks
+		put !"<p><strong>[[myCurrentRisk.title]]:</strong> [[myCurrentRisk.description]]</p>" & newline after global mySpecificRiskBlock
+	end repeat
+
+	put each item of myCurrentSpecificRisk.subsections where each's risks is empty into mySpecificRisksWithAlternatives
+	put !"<h2>[[mySpecificRisksWithAlternatives.title]]:</h2>" & newline after global mySpecificRiskBlock
+	put !"<p>[[mySpecificRisksWithAlternatives.content]]</p>" & newline after global mySpecificRiskBlock
+
+end repeat
+
+put global mySpecificRiskBlock
+

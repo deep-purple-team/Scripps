@@ -1,0 +1,6 @@
+Goal: Create a stand alone python script called "printandcombine.py" that leverages the weasyprint library to print two html documents as a single pdf.
+
+Requirements: The script should take three arguments:
+1. The filename of the first html document to be printed
+2. The filename of the second html document to be printed
+3. The pdf document to be output.

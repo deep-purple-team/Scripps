@@ -1,14 +1,14 @@
 {
   "mcpServers": {
-    "eggplant-studio-50973": {
+    "eggplant-studio-60863": {
       "type": "streamable-http",
-      "url": "http://127.0.0.1:50973/mcp"
+      "url": "http://127.0.0.1:60863/mcp"
     },
-    "eggplant-gateway-36252": {
+    "eggplant-gateway-2876": {
       "type": "streamable-http",
-      "url": "http://127.0.0.1:52584/mcp",
+      "url": "http://127.0.0.1:49700/mcp",
       "headers": {
-        "Authorization": "Basic MmQ1ODU0YzgtY2E2Zi00M2YwLWE3OTUtZTlhZDQzMzAyZDhhOmRlOGI4NDg5LWQ3N2ItNDBmOS1iYWJlLWZkMzExYzQxMmE0MQ=="
+        "Authorization": "Basic MWU2YTg1MjktYTY5ZC00ZTAyLTllYjgtMjVkZmU5ZDRmYTJhOjk2ZDA1MDE5LTJjMDgtNDY4MS1hMTg0LTRjNzY2ZDQwMGZlMA=="
       }
     }
   }

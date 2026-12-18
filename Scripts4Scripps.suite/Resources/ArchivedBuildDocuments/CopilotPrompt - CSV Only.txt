@@ -1,0 +1,14 @@
+Goals:
+Create a csv file titled myConsolidatedCrosswalk_new.csv that will crosswalk the ID number in the myConsolidatedSpecificSurgicalRisks json file with the title of the PDF file from which it draws its content.
+
+Requirements:
+Identify the three primary sections of all documents, specifically the "Specific Surgical Risks" section, the "Specific Post-Operative Instructions" section, and the "Specific As You Heal Information" section.
+If any of those three primary sections is repeated verbatim later in the document, treat the repeat as a redundancy and ignore it.
+The content from each primary section will go into a separate json file as defined in the goal. All of the content from the separate PDF documents will be grouped into those three json files based on the primary section of each.
+Within those three sections, parse the procedure name from the section. The procedure name is located in the left column of each section.
+Within those three sections, parse the list of details for each. The details are in a bulletted list.
+For each detail, determine the title for each detail. The title is in bold at the beginning of each detail and ends with a colon. The title should include the colon.
+For each detail, determine the description for each detail. The description follows the title of each detail.
+
+Output:
+The hierarchy of json output files should follow the pattern of the mySpecificSurgicalRisks.json, mySpecificPostOperativeInstructions.json, and mySpecificAsYouHealInstructions.json files.

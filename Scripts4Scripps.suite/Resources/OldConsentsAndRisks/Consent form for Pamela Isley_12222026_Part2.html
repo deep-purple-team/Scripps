@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>General Pre-Operative Booklet V2 - Part 2</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11pt;
+      line-height: 1.45;
+    }
+
+    .page {
+      width: min(8.5in, 100%);
+      max-height: 10.5in;
+      margin: .25in;
+      margin-right: .5in;
+      padding: 0.25in;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    h1,
+    h2,
+    h3 {
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    h1 {
+      margin: 0 0 1.25rem;
+      font-size: 26pt;
+      letter-spacing: .04em;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      padding-bottom: .35rem;
+      border-bottom: 2px solid var(--accent);
+      font-size: 18pt;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    h3 {
+      margin: 1.1rem 0 .35rem;
+      font-size: 12pt;
+      text-transform: uppercase;
+    }
+
+    p {
+      margin: .5rem 0;
+    }
+
+    .cover {
+      display: flex;
+      min-height: 9.5in;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .patient-name {
+      font-size: 22pt;
+      font-weight: 700;
+    }
+
+    .scheduled {
+      margin-top: .5rem;
+      font-size: 14pt;
+    }
+
+    .provider {
+      margin-top: auto;
+      padding-top: 2rem;
+      font-size: 13pt;
+    }
+
+    .print-header,
+    .print.footer {
+      display: none;
+    }
+
+    .header {
+      margin-top: 1.25rem;
+      padding-top: .45rem;
+      font-size: 9.5pt;
+      background-image: url('scrippslogo_new.png');
+      background-repeat: no-repeat;
+      background-position: left;
+      height: 80px;
+    }
+
+    .footer {
+      display: none;
+      margin-top: 1.25rem;
+      padding-top: .45rem;
+      border-top: 1px dotted #718096;
+      color: #4a5568;
+      font-size: 9.5pt;
+    }
+
+    .notice {
+      padding: .8rem 1rem;
+      border-left: 5px solid var(--accent);
+      background: var(--light);
+    }
+
+    .toc,
+    .columns,
+    .med-list {
+      columns: 2;
+      column-gap: 2rem;
+    }
+
+    .toc li,
+    .med-list li {
+      margin: .2rem 0;
+    }
+
+    .label {
+      color: var(--primary);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .instruction {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: .75rem;
+      margin: .85rem 0;
+    }
+
+    .instruction>strong {
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .detailtitle {
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .signature-line {
+      display: inline-block;
+      min-width: 300px;
+      border-bottom: 1px solid #000;
+      height: 1.2em;
+      vertical-align: bottom;
+    }
+
+    .initials {
+      float: right;
+      font-size: 9pt;
+    }
+
+    .small {
+      font-size: 9.5pt;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+    }
+
+    th,
+    td {
+      padding: 2px 1px;
+      border: 0px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--light);
+      color: var(--primary);
+    }
+
+    @page {
+      size: letter portrait;
+      margin: 0.25in;
+
+    }
+
+    @media print {
+      @page {
+        size: letter;
+        margin: 2% 5% 5% 5%;
+        /* Makes room for headers/footers */
+
+        @top-left {
+          margin-top: .25in;
+          content: url("scripps_logo.png");
+        }
+
+        /* Assigns a dynamic page number counter to the bottom center */
+        @bottom-center {
+          content: " - " counter(page) " - ";
+          font-family: Arial, sans-serif;
+          font-size: 10pt;
+          color: #555;
+          margin-bottom: 0.5in;
+        }
+
+        /* Assigns a dynamic page number counter to the bottom center */
+        @bottom-right {
+          content: "Initials: ______";
+          font-family: Arial, sans-serif;
+          font-size: 10pt;
+          color: #555;
+          margin-bottom: 0.5in;
+          margin-right: 0.5in;
+        }
+
+
+      }
+
+      .print-header {
+        display: block;
+        position: fixed;
+        top: .5in;
+        left: .5in;
+        right: 0;
+        bottom: 20px;
+        height: 50px;
+        text-align: left;
+        line-height: 70px;
+        font-weight: bold;
+      }
+
+      .print-footer {
+        content: "Page " counter(page);
+        bottom: .5in;
+        left: .5in;
+        right: .5in;
+        height: 5px;
+        text-align: center;
+        line-height: 5px;
+        font-weight: bold;
+      }
+
+      thead {
+        display: table-header-group;
+        /* Forces repeat on every page */
+      }
+
+      /* Creates a blank buffer space so body content doesn't get cut off under the fixed header */
+      .header-spacer {
+        height: 70px;
+      }
+
+      tfoot {
+        display: table-header-group;
+        /* Forces repeat on every page */
+      }
+
+      /* Creates a blank buffer space so body content doesn't get cut off under the fixed header */
+      .footer-spacer {
+        height: 70px;
+      }
+    }
+
+
+    @media (max-width: 650px) {
+      .page {
+        padding: 1.25rem;
+      }
+
+      .toc,
+      .columns,
+      .med-list {
+        columns: 1;
+      }
+
+      .instruction {
+        grid-template-columns: 1fr;
+        gap: .2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Main Content Table Structure -->
+  <!-- Your multi-page document content goes here -->
+  <main class="content">
+
+    <!-- Page 1 Consent Form-->
+    <section class="page">
+      <h1>Consent for Surgery</h1>
+
+
+      <p>
+        I, <strong>Pamela Isley</strong>, desire <strong>Salvatore Pacella, M.D., M.B.A., F.A.C.S.</strong>,
+        and such assistants as
+        may be
+        assigned by him, to perform the elective procedure(s) of:
+      </p>
+
+      <div class="notice center">
+        <p><strong>BILATERAL BREAST REDUCTION WITH COSMETIC LIPOSUCTION OF BRA FAT AREA</strong></p>
+      </div>
+
+      <p>The nature and purpose of the operation(s), possible alternative methods of treatment, including no
+        treatment/surgery, risks, and possible complications have been fully explained to me by
+        Salvatore Pacella, M.D., M.B.A., F.A.C.S. during my
+        preoperative consultation.</p>
+
+      <p>I have been advised that all surgery involves general risks, including but not limited to bleeding,
+        infection,
+        nerve or tissue damage and, rarely, cardiac arrest, death, or other serious bodily injury. I
+        acknowledge that no
+        guarantees or assurances have been made regarding the results that may be obtained.</p>
+
+      <p>I understand that anesthesia carries risks. I consent to administration of anesthesia by
+        Salvatore Pacella, M.D., M.B.A., F.A.C.S. or a
+        qualified anesthesiologist and to the use of anesthetics deemed advisable.</p>
+
+      <p>I understand that unforeseen conditions may be revealed during the operation that necessitate
+        extension of the
+        original procedure. I authorize my doctor and/or selected assistants to perform necessary and
+        desirable
+        procedures, including services of pathologists, radiologists, or a laboratory.</p>
+
+      <p>I understand that computer-generated documents or electronically altered images, if used, are for
+        illustration
+        and discussion only and do not provide an expressed or implied warranty as to final appearance.</p>
+
+      <p>I give permission for photographs to be taken before, during, and after surgery for documentation
+        purposes only.
+      </p>
+
+      <p>I agree to keep my doctor informed of changes in my permanent address and to cooperate with
+        aftercare
+        until
+        discharged from care.</p>
+
+      <p>By signing this consent, I certify that I understand the risks, benefits, and alternatives to my
+        procedure(s) and
+        that I have discussed them with Salvatore Pacella, M.D., M.B.A., F.A.C.S.</p>
+
+      <hr />
+
+      <p>Please do not sign this consent form if you have questions regarding your procedure(s). Advise a
+        staff member so
+        arrangements can be made for Salvatore Pacella, M.D., M.B.A., F.A.C.S. to discuss your concerns.
+      </p>
+
+      <p>
+        Signature: <span class="signature-line"></span>
+        &nbsp; Date: <span class="signature-line" style="min-width:130px"></span>
+      </p>
+
+      <p>
+        Witness: <span class="signature-line"></span>
+        &nbsp; Relationship: <span class="signature-line" style="min-width:180px"></span>
+      </p>
+    </section>
+
+    <!-- Pages 2-4 General Surgical Risks -->
+    <section class="page">
+      <h2>General Surgical Risks</h2>
+
+      <div class="instruction">
+        <strong>About Risks</strong>
+        <div>We want you to understand fully the risks involved in surgery so that you can make an
+          informed decision. Although unwanted complications are infrequent, all surgeries have some
+          degree of risk. All of us at Scripps Clinic Plastic Surgery will use our expertise and
+          knowledge to avoid complications in so far as we are able. If an event does occur, we will
+          use those same skills in an attempt to solve the problem quickly. The importance of having a
+          highly qualified medical team and the use of a certified facility cannot be overestimated.
+        </div>
+      </div>
+
+      <div class="instruction">
+        <strong>&nbsp;</strong>
+        <div> In general, the least serious problems occur more often and the more serious problems occur
+          rarely. If a complication should arise, you, Dr. Pacella, and the nursing staff will need
+          to
+          cooperate in order to resolve the problem. Most complications involve an extension of the
+          recovery period rather than any permanent effect on your final result.
+        </div>
+      </div>
+
+      <div class="instruction">
+        <strong>Normal Symptoms</strong>
+        <div><span class="detailtitle">Swelling and Bruising:</span> Moderate swelling and bruising are normal
+          after any
+          surgery. Severe swelling and bruising may indicate bleeding or possible infection.
+        </div>
+      </div>
+
+      <div class="instruction">
+        <strong>&nbsp;</strong>
+        <div><span class="detailtitle">Discomfort and Pain:</span> Mild to moderate discomfort or pain is normal
+          after any
+          surgery. If the pain becomes severe and is not relieved by pain medication, please call us.</div>
+      </div>
+
+      <div class="instruction">
+        <strong>&nbsp;</strong>
+        <div><span class="detailtitle">Crusting Along the Incision Lines:</span> We usually treat this with
+          antibiotic ointment.</div>
+      </div>
+
+      <div class="instruction">
+        <strong>&nbsp;</strong>
+        <div><span class="detailtitle">Numbness:</span> Small sensory nerves to the skin surface are
+          occasionally cut when the
+          incision is made or interrupted by undermining of the skin during surgery. The sensation in
+          those areas gradually returns--usually within 2 or 3 months as the nerve endings heal
+          spontaneously.</div>
+      </div>
+
+      <div class="instruction">
+        <strong>&nbsp;</strong>
+        <div><span class="detailtitle">Itching:</span> Itching and occasional small shooting electrical
+          sensations within the skin
+          frequently occur as the nerve endings heal. Ice, skin moisturizers, and massages are
+          frequently helpful. These symptoms are common during the recovery period.</div>
+      </div>
+
+      <div class="instruction">
+        <strong>&nbsp;</strong>
+        <div><span class="detailtitle">Inflammation and Infection:</span> A superficial infection may require
+          antibiotic
+          ointment. Deeper infections are often treated with antibiotics. Development of an abscess
+          usually requires drainage.</div>
+      </div>
+    </section>
+
+    <section class="page">
+
+      <div class="instruction">
+        <strong>Common Risks</strong>
+        <div><span class="detailtitle">Hematoma:</span> Small collections of blood under the skin are usually
+          allowed to absorb
+          spontaneously. Larger hematomas may require aspiration, drainage, or even surgical
+          removal to achieve the best result.</div>
+      </div>
+
+      <div class="instruction">
+        <strong>&nbsp;</strong>
+        <div><span class="detailtitle">Redness of Scars:</span> All new scars are red, dark pink, or purple.
+          Scars on the face usually
+          fade around 6 -12 months. Scars on the breasts or body may take a year or longer to fade
+          completely. Please note that it is common for scars to look as though they are worsening
+          within the weeks to months after surgery, which is a NORMAL part of the healing process.
+          Around 3 months you may feel as though the scar is darker or more noticeable That will
+          begin to go away as more time passes.</div>
+      </div>
+
+      <div class="instruction">
+        <strong>&nbsp;</strong>
+        <div><span class="detailtitle">Thick, Wide, or Depressed Scars:</span> Abnormal scars may occur even
+          though we
+          have used the most modern plastic surgery techniques. Injection of steroids into the scars,
+          placement of silicone sheeting onto the scars, or further surgery to correct the scars is
+          occasionally necessary. Some areas on the body scar more than others, and some people
+          scar more than others do. Your own history of scarring should give you some indication of
+          what you can expect.</div>
+      </div>
+
+      <div class="instruction">
+        <strong>&nbsp;</strong>
+        <div><span class="detailtitle">Wound Separation or Delayed Healing:</span> Any incision, during the
+          healing
+          phase, may separate or heal unusually slow for a number of reasons. These include
+          inflammation, infection, wound tension, decreased circulation, smoking or excess external
+          pressure. If delayed healing occurs, the final outcome is usually not significantly affected,
+          but secondary revision of the scar may be indicated. It does not require often a surgery to
+          fix it, but instead we often let it heal, and will require you to do bandage changes.</div>
+      </div>
+
+      <div class="instruction">
+        <strong>&nbsp;</strong>
+        <div><span class="detailtitle">Sensitivity or Allergy to Dressing or Tape:</span> Occasionally, allergic
+          or
+          sensitivity reactions may occur from soaps, ointments, tape or sutures used during or after
+          surgery. Such problems are unusual and are usually mild and easily treated. In extremely
+          rare circumstances, allergic reactions can be severe and require aggressive treatment or
+          even hospitalization.</div>
+      </div>
+
+      <div class="instruction">
+        <strong>&nbsp;</strong>
+        <div><span class="detailtitle">Increased Risks for Smokers:</span> Smokers have a greater chance of skin
+          loss and
+          poor healing because of decreased skin circulation. (See Preparing for Surgery)</div>
+      </div>
+
+      <div class="instruction">
+        <strong>&nbsp;</strong>
+        <div><span class="detailtitle">Injury to Deeper Structures:</span> Blood vessels, nerves and muscles may
+          be injured
+          during surgery. The incidence of such injuries is rare.</div>
+      </div>
+
+    </section>
+
+    <section class="page">
+
+      <div class="instruction">
+        <strong>Rarer Complications</strong>
+        <div>If they are severe, any of the problems mentioned under Common Risks may significantly delay
+          healing or necessitate further surgical procedures.</div>
+      </div>
+
+      <div class="instruction">
+        <strong>&nbsp;</strong>
+        <div>Medical complications such as pulmonary embolism, severe allergic reactions to
+          medications, cardiac arrhythmias, heart attack, and hyperthermia are rare but serious and
+          lifethreatening
+          problems. Having a board-certified anesthesiologist present at your surgery
+          reduces these risks as much as possible. (Failure to disclose all pertinent medical data
+          before surgery may cause serious problems for you and for the medical team during surgery.)</div>
+      </div>
+
+      <div class="instruction">
+        <strong>Unsatisfactory Result &amp; Need for Revisional Surgery</strong>
+        <div>All Plastic Surgery treatments and operations are performed to improve a condition, a problem or
+          appearance. While the procedures are performed with a very high probability of
+          success, disappointments occur and results are not always acceptable to patients or the
+          surgeon. Secondary procedures or treatments may be indicated. Rarely, problems may
+          occur that are permanent.</div>
+      </div>
+
+      <div class="instruction">
+        <strong>&nbsp;</strong>
+        <div><span class="detailtitle">Poor Results:</span> Asymmetry, unhappiness with the result, poor
+          healing, etc. may occur.
+          Minimal differences are usually acceptable. Larger differences frequently require revisional
+          surgery.</div>
+      </div>
+
+    </section>
+
+    <!-- Page 5 -->
+    <section class="page"> 
+<h2>Specific Surgical Risks</h2> 
+<div class="instruction"> 
+<strong>Reduction Mammaplasty (Breast Reduction)</strong>
+<div><span class="detailtitle">SCARS:</span> Breast reduction scars go around the areola, run vertically from the areola to the crease beneath the breast, and usually run horizontally in that crease (an "anchor" pattern). Depending on the technique, the horizontal scar may be shorter or absent. Scars will be prominent and red at first and usually fade to become subtle by about 8–12 months, but they may thicken or spread. Thick scars may be treated with silicone sheeting or steroid (Kenalog) injections. If a scar revision is needed, it is usually done no sooner than 1 year after surgery.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">DELAYED WOUND HEALING:</span> Small open areas, most often where the vertical and horizontal incisions meet beneath the breast, are common. They usually heal with simple dressing care over a few weeks.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">LOSS OF SENSATION:</span> Partial numbness of the breast skin is common and usually improves for up to 2 years. Permanent loss of sensation in the nipple can occur.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">NIPPLE AND TISSUE LOSS:</span> Rarely, because of reduced blood supply or infection, areas of skin, fat, or the nipple and areola may not survive. Most areas heal with dressing changes. Very rarely, partial or complete loss of the nipple requires further reconstructive surgery, such as nipple reconstruction and tattooing.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">FAT NECROSIS AND FIRM AREAS:</span> Scarring or fat necrosis within the breast can cause firm lumps. These may later raise concern on examination or mammogram, and additional imaging or a biopsy may be needed.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">ASYMMETRY:</span> Very few women have perfectly symmetric breasts. Some difference in size, shape, or nipple position may remain after surgery. Small revisions are occasionally needed, usually a year or more after surgery.</div></div> 
+</section> 
+<section class="page"> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">CHANGES IN SHAPE ("BOTTOMING OUT"):</span> Over time the lower breast skin may stretch, so the breast sits lower and the nipple appears to point upward. Pregnancy, weight changes, and aging also change breast shape. A minor revision may be needed.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">BREASTFEEDING:</span> Many women can breastfeed after reduction, but milk production is often reduced and breastfeeding may not be possible. Discuss this with Dr. Reid before surgery if it is important to you.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">CONTINUED PAIN:</span> Breast reduction usually relieves neck, back, and shoulder pain, but relief may not occur in every case.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">BLEEDING AND FLUID BUILD-UP (HEMATOMA/SEROMA):</span> Bleeding under the skin (hematoma) or collection of tissue fluid (seroma) can occur after surgery. Small collections are usually absorbed by the body. Larger collections may require drainage with a needle in the office or a return to the operating room.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">INFECTION:</span> Infection is uncommon. You will receive antibiotics at the time of surgery. Most infections stay localized and can be treated with antibiotics. A more serious infection may require additional surgery.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">BLOOD CLOTS:</span> Blood clots in the legs (deep vein thrombosis) or lungs (pulmonary embolism) can occur after any surgery and can be life-threatening. Walking soon after surgery and moving your legs frequently help prevent them. Sitting or lying down for long periods increases this risk. Depending on your individual risk, you may receive blood-thinning medication around the time of surgery.</div></div> 
+</section> 
+<section class="page"> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">NICOTINE AND SMOKING:</span> All nicotine must be stopped at least 4 weeks (1 month) before surgery and avoided for at least 4 weeks after surgery. This includes cigarettes, vaping, cigars, nicotine patches, gum, and pouches. Nicotine significantly increases the risk of wound-healing problems, infection, and flap loss. Patients who cannot stop smoking are not candidates for reconstructive surgery.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">BREAST CANCER SCREENING:</span> Breast reduction does not prevent breast cancer. Continue routine breast self-examination and screening mammography as recommended by your physician. Tell the radiologist that you have had breast surgery, as scar tissue can change the mammogram's appearance. All removed tissue is sent for pathology examination.</div></div> 
+<div class="instruction"> 
+<strong>Alternative</strong>
+<div><span class="detailtitle">ALTERNATIVES:</span> Alternatives include not having surgery, supportive bras, weight loss, and physical therapy. When reduction is done to match a reconstructed breast, alternatives include accepting the asymmetry, using a partial external prosthesis, or modifying the reconstructed side. Each has its own limitations.</div></div> 
+</section> 
+<section class="page"> 
+<h2>Specific Surgical Risks</h2> 
+<div class="instruction"> 
+<strong>Suction-Assisted Lipectomy (Liposuction)</strong>
+<div><span class="detailtitle">DESCRIPTION:</span> Liposuction removes fat through small incisions using a thin tube (cannula) attached to suction. A tumescent solution (saline with lidocaine and epinephrine) is injected first to reduce bleeding and pain. Some techniques use a powered or energy-based device (power-assisted, ultrasound, laser, or radiofrequency) to help loosen the fat. Liposuction is a contouring procedure, not a weight-loss treatment, and it does not treat cellulite or loose skin. CONTOUR IRREGULARITIES (WAVINESS, DENTS, RIDGES, AND</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">DIMPLING):</span> Contour irregularities are the most common long-term concern after liposuction and are the most common reason for revision surgery. The treated area may look or feel wavy, rippled, lumpy, dented, or uneven, or one area may look flatter than the surrounding skin. This can happen even when the procedure is performed carefully and correctly, because fat, skin, and scar tissue heal differently from person to person. Irregularities are more likely if your skin is loose, thin, stretched, or dimpled (cellulite) before surgery; if you are very lean; if an area has had liposuction before; with superficial or "high-definition" liposuction; and with large weight changes after surgery. Tight, firm skin before surgery usually remains smooth after healing. Loose or dimpled skin may look the same or worse after surgery, because removing fat does not tighten skin. Some lumpiness and firmness during the first weeks and months is a normal part of healing and is not a permanent irregularity. Final contour cannot be judged until swelling has resolved, usually 6 months to 1 year after surgery. Irregularities that remain may improve with massage and time, or may be treated with fat grafting or revision liposuction. Some irregularities cannot be completely corrected, and the cost of revision may not be included in your original fee. liposuction, may require additional procedures, and may be permanent.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">INDENTATION OR OVER-RESECTION:</span> Removing too much fat, or fat too close to the skin, can leave a depression or hollow. Dr. Reid will plan a conservative approach based on your goals, skin quality, and anatomy. Depressions are difficult to correct and may require fat grafting.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">LOOSE SKIN:</span> After fat is removed, skin with poor elasticity may sag or fold. A skin-excision procedure (such as abdominoplasty or a thigh or arm lift) may be needed to address loose skin.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">ASYMMETRY:</span> Very few people are perfectly symmetric before surgery, and it is not always possible to achieve complete symmetry. If a significant difference remains after healing, a secondary "touch-up" procedure may be considered.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">BRUISING, BLEEDING, AND HEMATOMA:</span> Bruising is expected and usually lasts 2–3 weeks, occasionally up to 6 weeks. A collection of blood under the skin (hematoma) is uncommon. Most resolve with time; rarely, drainage is needed.</div></div> 
+</section> 
+<section class="page"> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">FLUID BUILD-UP (SEROMA):</span> Fluid can collect under the skin, particularly after large-volume or energy-assisted liposuction. It usually appears as a soft, sloshing swelling 1–3 weeks after surgery. If this occurs, it is drained with a needle in the office, sometimes several times.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">LOSS OF SENSATION AND DISCOMFORT:</span> Numbness, tingling, or sensitivity in treated areas is common and usually improves over several months. Rarely, changes in sensation or nerve pain persist.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">INFECTION:</span> Infection is uncommon. You will receive antibiotics at the time of surgery. Most infections stay localized and can be treated with antibiotics. A more serious infection may require additional surgery.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">SKIN INJURY, BURNS, AND SKIN LOSS:</span> Rarely, the skin may be injured by the cannula, or burned when an energy-based device is used. Skin loss is rare and is more likely in smokers. These injuries may require wound care and can leave scars or areas of darker or lighter skin.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">SCARS AND PIGMENT CHANGES:</span> The small incision sites usually fade but may remain visible, become darker or lighter than the surrounding skin, or thicken. Darker skin tones are more prone to pigment changes.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">PROLONGED SWELLING:</span> Swelling can last several months. After liposuction of the legs, swelling of the lower legs and ankles may persist for weeks to months. After abdominal liposuction, the groin and genitals may become swollen and bruised; this resolves within several weeks.</div></div> 
+</section> 
+<section class="page"> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">FLUID SHIFTS AND LIDOCAINE TOXICITY:</span> Large amounts of tumescent fluid and the removal of fat can cause shifts in body fluids and electrolytes. The lidocaine in the tumescent solution is carefully dosed to stay within safe limits; rarely, it can cause toxicity, with symptoms such as numbness around the mouth, ringing in the ears, dizziness, or irregular heartbeat. You may feel "washed out" for a few days after surgery.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">LARGE-VOLUME LIPOSUCTION:</span> The risk of complications increases with the amount of fat and fluid removed and the number of areas treated. When more than 5,000 mL (5 liters) is removed, national safety guidelines recommend overnight monitoring of vital signs and urine output, and liposuction of this size may be divided into more than one operation or not combined with other procedures.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">BLOOD CLOTS AND FAT EMBOLISM:</span> Blood clots in the legs (deep vein thrombosis) or lungs (pulmonary embolism) can occur after liposuction, especially large-volume procedures or those combined with other surgery. Rarely, fat droplets can travel to the lungs (fat embolism). These complications can be life-threatening. Your individual risk will be assessed; prevention includes leg compression devices during surgery, walking soon after surgery, and, for some patients, blood-thinning medication.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">INJURY TO DEEPER STRUCTURES:</span> Very rarely, the cannula can pass through the abdominal or chest wall and injure internal organs, blood vessels, or the lungs. This is a serious complication that requires emergency surgery. Prior abdominal surgery or a hernia increases this risk; tell Dr. Reid about any previous surgery or known hernia.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">WEIGHT CHANGES:</span> Fat cells that are removed do not grow back, but remaining fat cells can enlarge with weight gain, including in untreated areas. Maintaining a stable weight helps preserve your result.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">NICOTINE AND SMOKING:</span> All nicotine must be stopped at least 4 weeks (1 month) before surgery and avoided for at least 4 weeks after surgery. This includes cigarettes, vaping, cigars, nicotine patches, gum, and pouches. Nicotine significantly increases the risk of wound-healing problems, infection, and flap loss. Patients who cannot stop smoking are not candidates for reconstructive surgery.</div></div> 
+</section> 
+<section class="page"> 
+<div class="instruction"> 
+<strong>Alternative</strong>
+<div><span class="detailtitle">ALTERNATIVES:</span> Liposuction is elective. Alternatives include no treatment, diet and exercise, non-surgical fat reduction (such as cryolipolysis), and procedures that remove skin and fat (such as abdominoplasty or a thigh or arm lift). Each has its own risks and limitations.</div></div> 
+</section> 
+
+
+
+    <!-- Page 5 -->
+
+    <section class="page"> 
+<h2>Specific Post Operative Instructions</h2> 
+<div class="instruction"> 
+<strong>Reduction Mammaplasty (Breast Reduction)</strong>
+<div><span class="detailtitle">SAME-DAY SURGERY:</span> Most patients go home the same day as surgery.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">SURGICAL BRA AND WOUND CARE:</span> Wear a soft, front-closing post-mastectomy/surgical bra without an underwire at all times until your surgeon tells you otherwise. There should be no direct pressure on the breasts at any time, including while sleeping, so sleep on your back. In the car, place a small pillow between your chest and the seatbelt. Do not apply lotion, deodorant, perfume, or hot or cold packs on or near the surgical area.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">ARM ACTIVITY:</span> Do not push, pull, or lift anything heavier than 5 pounds with the arm on the side of surgery. Minimize arm movements, do not raise your arm above shoulder level, and do not reach behind your back. Cleaning yourself after using the restroom is permitted.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">DRAINS:</span> If a drain is placed in each breast, it is usually removed at your first visit, often the day after surgery. Empty and record the output as instructed until then.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">GENERAL ACTIVITY:</span> Walk at least 3 times a day to reduce the risk of blood clots. Otherwise, let your comfort guide you. No strenuous activity or working out for at least 6 weeks after surgery. Do not return to work or school until cleared by your surgeon.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">DRIVING:</span> Do not drive until cleared by your surgeon, typically about 3 weeks after surgery, and only once you are no longer taking narcotic pain medication.</div></div> 
+</section> 
+<section class="page"> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">SHOWERING AND BATHING:</span> You may shower 48 hours after surgery and then daily. Secure your drains (if present) to a lanyard or belt while showering, and pat incisions dry. Do not soak in a bath, pool, or hot tub until your incisions are fully healed, usually about 2 weeks.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">SUTURES:</span> Most sutures are under the skin and dissolve on their own. Any sutures that need removal will be removed at your follow-up visits.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">PAIN MEDICATION:</span> Pain is controlled with a combination of around-the-clock Tylenol (acetaminophen) and, unless you have a condition that prevents their use, anti-inflammatory medication such as ibuprofen (Advil, Motrin) or naproxen (Aleve). We prefer that you rely on these medications rather than narcotics. Narcotic pain medication is used only as needed and is not prescribed beyond the first week after surgery. Narcotics cause constipation; take the prescribed bowel regimen while using them. Do not drive while taking narcotic pain medication.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">WHEN TO CALL:</span> Call our office at (858) 626-5270 if you have a fever over 101°F; redness, warmth, or increasing swelling; new or increasing pain; drainage that is foul-smelling, cloudy, or bright red; or any change in the color or temperature of a flap or the skin of your breast. After hours and on weekends, contact the on-call plastic surgery team. Call 911 for chest pain, shortness of breath, or sudden swelling of one leg or arm.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">SUN PROTECTION:</span> Scars take at least 1 year to mature and fade. During this time, protect them from the sun. Sunlight can reach the skin even through a bathing suit. Use a broad-spectrum sunscreen of SPF 30 or higher whenever you are outdoors. Be especially careful over skin that has reduced sensation.</div></div> 
+</section> 
+<section class="page"> 
+<h2>Specific Post Operative Instructions</h2> 
+<div class="instruction"> 
+<strong>Suction-Assisted Lipectomy (Liposuction)</strong>
+<div><span class="detailtitle">SAME-DAY SURGERY:</span> Most liposuction is an outpatient procedure and you will go home the same day. Large-volume liposuction may require an overnight stay for monitoring. Someone must drive you home and stay with you the first night.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">COMPRESSION GARMENT:</span> A compression garment is placed at the end of surgery to reduce swelling and discomfort and to help the skin conform to its new contour. Wear it at all times, except to shower and for laundering, for 4–6 weeks, or as directed. It should be snug but should not cause pain, numbness, or deep creases in the skin. Uneven pressure or folds in the garment can contribute to irregularities, so smooth it out regularly.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">DRAINAGE FROM INCISIONS:</span> It is normal for the small incisions to leak pink or clear fluid for the first 2–3 days; this is tumescent fluid. Use absorbent pads and protect your bedding and furniture.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">ICE PACKS:</span> Cold packs over the garment can help with swelling and discomfort for the first few days. Treated skin may be numb, so never place ice directly on the skin and limit use to 20 minutes at a time.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">SUTURES:</span> The incisions are closed with dissolving sutures that disappear within 5–7 days, or are left open to drain. Any sutures that need removal will be removed at your follow-up visit.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">SHOWERING AND BATHING:</span> You may shower 48 hours after surgery and then daily. Secure your drains (if present) to a lanyard or belt while showering, and pat incisions dry. Do not soak in a bath, pool, or hot tub until your incisions are fully healed, usually about 2 weeks.</div></div> 
+</section> 
+<section class="page"> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">MASSAGE:</span> Gentle massage may help soften firm or lumpy areas and reduce swelling once your surgeon approves it, usually starting 1–2 weeks after surgery. Avoid deep or aggressive massage.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">ACTIVITY:</span> Start walking the day of surgery and walk at least 3 times a day. You may continue daily activities as you feel able. Avoid strenuous activity and exercise until cleared, usually 2–3 weeks. If your work is sedentary, you may return when you feel ready, often within a few days to 1 week.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">DRIVING:</span> Do not drive while taking narcotic pain medication, or until you can move comfortably and brake suddenly without pain.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">PAIN MEDICATION:</span> Pain is controlled with a combination of around-the-clock Tylenol (acetaminophen) and, unless you have a condition that prevents their use, anti-inflammatory medication such as ibuprofen (Advil, Motrin) or naproxen (Aleve). We prefer that you rely on these medications rather than narcotics. Narcotic pain medication is used only as needed and is not prescribed beyond the first week after surgery. Narcotics cause constipation; take the prescribed bowel regimen while using them. Do not drive while taking narcotic pain medication.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">WHEN TO CALL:</span> Call our office at (858) 626-5270 if you have a fever over 101°F; redness, warmth, or increasing swelling; new or increasing pain; drainage that is foul-smelling, cloudy, or bright red; or any change in the color or temperature of a flap or the skin of your breast. After hours and on weekends, contact the on-call plastic surgery team. Call 911 for chest pain, shortness of breath, or sudden swelling of one leg or arm.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">SUN PROTECTION:</span> Protect bruised areas and incision sites from the sun until the bruising has faded and the incisions have matured. Use a broad-spectrum sunscreen of SPF 30 or higher.</div></div> 
+</section> 
+<section class="page"> 
+</section> 
+
+
+
+    <!-- Page 5 -->
+
+    <section class="page"> 
+<h2>Specific As You Heal Instructions</h2> 
+<div class="instruction"> 
+<strong>Reduction Mammaplasty (Breast Reduction)</strong>
+<div><span class="detailtitle">HEALING OF SENSORY NERVES:</span> Tingling, burning, or shooting pains are common as small sensory nerves regenerate. These sensations fade with time and are not a cause for alarm. If they come with swelling, redness, drainage, or bleeding, contact our office.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">ASYMMETRY WHILE HEALING:</span> The two breasts commonly heal differently. One may swell more, feel more uncomfortable, or have a different initial shape. After complete healing, they usually look very similar. Final shape typically settles over 3–6 months.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">RETURN TO ACTIVITY:</span> Full recovery usually takes 4–6 weeks. If swelling or discomfort increases, you have probably done too much too soon.</div></div> 
+</section> 
+<section class="page"> 
+<h2>Specific As You Heal Instructions</h2> 
+<div class="instruction"> 
+<strong>Suction-Assisted Lipectomy (Liposuction)</strong>
+<div><span class="detailtitle">BRUISING AND SWELLING:</span> Bruising and swelling are normal and may increase slightly for the first few days. Bruising fades over 3–4 weeks but may last up to 6 weeks. Most swelling improves within the first month, but residual swelling can take 6 months or longer to resolve completely. Wearing your compression garment as directed speeds this process.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">LUMPINESS AND FIRMNESS DURING HEALING:</span> As you heal, treated areas commonly feel lumpy, firm, or uneven. This is expected and usually softens over several months. Do not judge your final contour until at least 6 months after surgery. If an area still looks or feels irregular after that time, let us know so we can discuss options.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">NUMBNESS:</span> Patchy numbness in treated areas is common and usually improves over several months.</div></div> 
+<div class="instruction"> 
+<strong>&nbsp;</strong>
+<div><span class="detailtitle">FINAL RESULT:</span> Your final contour is usually seen 6 months to 1 year after surgery.</div></div> 
+</section> 
+
+
+
+    <!-- Pages 3–4 -->
+    <!--     <section class="page">
+      
+              <h1>Applicable Health Factors</h1>
+
+              <h2>Consent for Special Medical Conditions Not Applicable</h2>
+              <p>Instructions for special medical conditions are not necessary.</p>
+            </section> -->
+
+    <section class="page">
+
+      <h1>Anesthesia &amp; Other Information</h1>
+
+      <h2>General Anesthesia</h2>
+      <p>When general anesthesia is used, you will be asleep and under the care of an anesthesiologist
+        throughout the
+        operation. You will be connected to monitors and an intravenous catheter. After breathing pure
+        oxygen,
+        a
+        quick-acting sedative will be administered. An endotracheal tube may be placed to ensure that
+        breathing is
+        unimpeded.</p>
+
+      <p>Modern monitoring equipment continuously tracks oxygen level, carbon dioxide, anesthetic gas, heart
+        rate, and
+        blood pressure. The anesthesiologist will focus on your safety throughout the procedure and will
+        treat
+        significant
+        changes immediately.</p>
+
+      <p>Your anesthesiologist will discuss the specific risks of general anesthesia before surgery.</p>
+
+      <h2>Other Risks</h2>
+      <p>The common and less common risks of surgery have been outlined in this packet. Not every possible
+        complication
+        can be listed. A problem may occur even if it is not specifically discussed here.</p>
+
+      <p>I acknowledge that the risks and complications of surgery have been explained and discussed with me
+        in detail by
+        Dr. Pacella and the nursing staff. I have had an opportunity to ask questions and have
+        received answers
+        to my
+        concerns.</p>
+
+      <p>
+        Signature: <span class="signature-line"></span>
+        &nbsp; Date: <span class="signature-line" style="min-width:130px"></span>
+      </p>
+      <p>
+        Preoperative Nurse Signature:
+        <span class="signature-line" style="min-width:380px"></span>
+      </p>
+    </section>
+
+
+    <!--     <section class="page">
+      <h2>Emotional &amp; Physical Reactions</h2>
+
+      <p>Cosmetic surgery affects each person differently. The following is a general outline of feelings
+        patients may
+        experience during recovery:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Timeframe</th>
+            <th>Common Reactions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Immediately After Surgery</td>
+            <td>Feeling “zonked,” tired, scared, irritated, impatient, or uncertain about what comes next.
+            </td>
+          </tr>
+          <tr>
+            <td>First Week</td>
+            <td>Low energy, bruising, swelling, discomfort, emotional sensitivity, and possible sadness or
+              frustration.
+            </td>
+          </tr>
+          <tr>
+            <td>Second Week</td>
+            <td>Gradual improvement in energy and appearance. Some patients begin to feel good, while others
+              may have
+              delayed emotional reactions.</td>
+          </tr>
+          <tr>
+            <td>Third Week and Beyond</td>
+            <td>Increasing confidence, improved appearance, positive reactions from others, and continued
+              healing.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Recovery Support</h3>
+      <p>Do not plan taxing activities for at least a week after surgery. You may tire easily, want to rest
+        more often,
+        and find usual activities more difficult. Bruising, swelling, tiredness, and discomfort during the
+        first few days
+        are expected.</p>
+
+      <p>Select a supportive caregiver who will be warm, caring, and available to help. The support person
+        may
+        also become
+        tired by the end of the first week and may need additional assistance.</p>
+
+      <h3>Physical Healing Curve</h3>
+      <ul>
+        <li><strong>Days 1–3:</strong> Swelling, bruising, and discomfort are often most noticeable.</li>
+        <li><strong>1 Week:</strong> Bruising begins to improve; stitches may be removed depending on
+          procedure.</li>
+        <li><strong>2–3 Weeks:</strong> Continued decrease in bruising and swelling; energy often improves.
+        </li>
+        <li><strong>1 Month:</strong> Appearance often looks better, though tightness and healing may
+          continue.</li>
+        <li><strong>3 Months to 1 Year:</strong> Nature's healing process continues; scars and swelling
+          continue to
+          mature.</li>
+      </ul>
+
+      <div class="footer">End of General Pre-Op Packet</div>
+    </section> -->
+  </main>
+
+</body>
+
+</html>

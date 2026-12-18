@@ -1,0 +1,2 @@
+2026-10-22 14:38:09.873 -04:00 [Information] Keysight.Gateways.ProcessNameWatcher: The parent process has exited; cleaning up any remaining adb processes.
+2026-10-22 14:38:09.940 -04:00 [Information] Keysight.Gateways.ProcessNameWatcher: Killing process adb (22296).

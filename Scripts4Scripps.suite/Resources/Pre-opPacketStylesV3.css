@@ -1,0 +1,308 @@
+/* Shared print styles for the Part 1 and Part 2 pre-operative packet documents. */
+
+/* The theme values keep headings and callout borders consistent across both packet parts. */
+:root {
+  --primary: #173f5f;
+  --accent: #20639b;
+  --light: #f4f7fa;
+  --text: #1e2933;
+}
+
+/* The universal selector makes element sizing predictable when the documents are paginated. */
+* {
+  box-sizing: border-box;
+}
+
+/* The body selector establishes the shared patient-document typography and color. */
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11pt;
+  line-height: 1.45;
+}
+
+/* The .content selector identifies the primary flow of content in each HTML document. */
+.content {
+  width: 100%;
+}
+
+/* The .page selector gives each authored packet section a fresh printed page. */
+.page {
+  margin: 0;
+  padding: 0.12in 0;
+  break-after: page;
+  page-break-after: always;
+}
+
+/* The .page selector avoids a trailing blank page after the last authored section. */
+.content > .page:last-child {
+  break-after: auto;
+  page-break-after: auto;
+}
+
+/* The .cover-page selector assigns the Part 1 cover to the page type with a centered logo. */
+.cover-page {
+  page: cover;
+}
+
+/* The .part2 .page selector assigns all Part 2 pages the footer that includes initials. */
+.part2 .page {
+  page: part2;
+}
+
+/* The header selector creates the running logo that is repeated in page margin boxes. */
+header {
+  position: running(pageHeader);
+}
+
+/* The .page-logo selector scales the logo to exactly 200px wide without changing its aspect ratio. */
+.page-logo {
+  display: block;
+  width: 200px;
+  height: auto;
+}
+
+/* The .consent-page selector keeps each consent copy together and uses a compact readable layout. */
+.consent-page {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-size: 10pt;
+  line-height: 1.28;
+}
+
+/* The .consent-page p selector tightens only consent-form paragraph spacing so the form fits one page. */
+.consent-page p {
+  margin: 0.28rem 0;
+}
+
+/* The heading selectors establish the shared hierarchy and brand color for section titles. */
+h1,
+h2,
+h3 {
+  color: var(--primary);
+  line-height: 1.2;
+}
+
+/* The h1 selector styles the primary heading on each patient-facing page. */
+h1 {
+  margin: 0 0 1.1rem;
+  font-size: 26pt;
+  letter-spacing: 0.04em;
+}
+
+/* The h2 selector distinguishes major sections with an accent rule and uppercase lettering. */
+h2 {
+  margin: 0 0 1rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid var(--accent);
+  font-size: 18pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* The h3 selector styles subordinate section headings without competing with h1 or h2. */
+h3 {
+  margin: 1.1rem 0 0.35rem;
+  font-size: 12pt;
+  text-transform: uppercase;
+}
+
+/* The p selector preserves each paragraph as a unit during print pagination. */
+p {
+  margin: 0.5rem 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  orphans: 3;
+  widows: 3;
+}
+
+/* The .cover-header selector centers and emphasizes the Part 1 booklet title. */
+.cover-header {
+  display: flex;
+  height: 1.5in;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #0c27a0;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  font-size: 48pt;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* The .patient-name selector highlights the patient's name on the Part 1 cover. */
+.patient-name {
+  display: flex;
+  height: 2.5in;
+  justify-content: center;
+  align-items: flex-end;
+  font-size: 22pt;
+  font-weight: 700;
+}
+
+/* The .scheduled selector centers the scheduled surgery date on the Part 1 cover. */
+.scheduled {
+  display: flex;
+  margin-top: 0.5rem;
+  justify-content: center;
+  font-size: 14pt;
+}
+
+/* The .provider selector positions the provider contact details near the cover's bottom. */
+.provider {
+  display: block;
+  height: 2in;
+  margin-top: 2in;
+  padding-top: 2rem;
+  font-size: 13pt;
+}
+
+/* The .notice selector highlights the proposed surgery and other important callout content. */
+.notice {
+  padding: 0.8rem 1rem;
+  border-left: 5px solid var(--accent);
+  background: var(--light);
+}
+
+/* The .center selector centers the proposed-surgery text within its callout. */
+.center {
+  text-align: center;
+}
+
+/* The .toc selector arranges the Part 1 contents list into two readable columns. */
+.toc {
+  columns: 2;
+  column-gap: 2rem;
+}
+
+/* The .toc li selector adds space between individual table-of-contents entries. */
+.toc li {
+  margin: 0.2rem 0;
+}
+
+/* The .instruction selector places risk/instruction titles and descriptions in aligned columns. */
+.instruction {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+  margin: 0.85rem 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* The .instruction > strong selector left-aligns and bolds each risk/instruction title. */
+.instruction > strong {
+  color: var(--primary);
+  font-weight: 700;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+/* The .detailtitle selector emphasizes a named risk or instruction within its description. */
+.detailtitle {
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* The .detail selector keeps a related risk or instruction detail together when printed. */
+.detail {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* The .signature-line selector draws a writable line for consent signatures and dates. */
+.signature-line {
+  display: inline-block;
+  min-width: 300px;
+  height: 1.2em;
+  border-bottom: 1px solid #000;
+  vertical-align: bottom;
+}
+
+/* The .small selector reduces dense supporting text while preserving legibility. */
+.small {
+  font-size: 9.5pt;
+}
+
+/* The .footer selector styles the end-of-packet note within the Part 2 content flow. */
+.footer {
+  margin-top: 1.25rem;
+  padding-top: 0.45rem;
+  border-top: 1px dotted #718096;
+  color: #4a5568;
+  font-size: 9.5pt;
+}
+
+/* The table selector formats the recovery timeline as a compact full-width table. */
+table {
+  width: 100%;
+  margin: 1rem 0;
+  border-collapse: collapse;
+}
+
+/* The th and td selectors align table content and remove unnecessary cell borders. */
+th,
+td {
+  padding: 2px 1px;
+  border: 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* The th selector visually distinguishes the recovery timeline column labels. */
+th {
+  background: var(--light);
+  color: var(--primary);
+}
+
+/* The default page selector places the running logo on the left and reserves clear footer space. */
+@page {
+  size: letter portrait;
+  margin: 0.9in 0.65in 0.8in;
+
+  /* The top-left margin box repeats the scaled running logo on standard and Part 2 pages. */
+  @top-left {
+    content: element(pageHeader);
+    margin-top: 0.1in;
+  }
+
+  /* The bottom-center margin box numbers pages within the independently rendered document. */
+  @bottom-center {
+    content: " - " counter(page) " - ";
+    color: #555;
+    font-family: Arial, sans-serif;
+    font-size: 10pt;
+  }
+}
+
+/* The cover page type centers only the Part 1 cover's logo while retaining its page number. */
+@page cover {
+  @top-left {
+    content: none;
+  }
+
+  /* The top-center margin box centers the scaled logo on the Part 1 cover only. */
+  @top-center {
+    content: element(pageHeader);
+    margin-top: 0.1in;
+  }
+}
+
+/* The Part 2 page type keeps the logo left and reserves a right-side initials field. */
+@page part2 {
+  @top-left {
+    content: element(pageHeader);
+    margin-top: 0.1in;
+  }
+
+  /* The bottom-right margin box provides a writable initials field on every Part 2 page. */
+  @bottom-right {
+    content: "Initials: ________";
+    color: #555;
+    font-family: Arial, sans-serif;
+    font-size: 10pt;
+    text-align: right;
+  }
+}

@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>General Pre-Op Packet</title>
+  <style>
+    :root {
+      --primary: #173f5f;
+      --accent: #20639b;
+      --light: #f4f7fa;
+      --border: #cbd5df;
+      --text: #1e2933;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: #e8edf2;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11pt;
+      line-height: 1.45;
+    }
+
+    .page {
+      width: min(8.5in, 100%);
+      min-height: 11in;
+      margin: 0 auto 1rem;
+      padding: 0.65in;
+      background: #fff;
+      box-shadow: 0 1px 8px rgba(0, 0, 0, .14);
+      page-break-after: always;
+      break-after: page;
+    }
+
+    h1,
+    h2,
+    h3 {
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    h1 {
+      margin: 0 0 1.25rem;
+      font-size: 26pt;
+      letter-spacing: .04em;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      padding-bottom: .35rem;
+      border-bottom: 2px solid var(--accent);
+      font-size: 18pt;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    h3 {
+      margin: 1.1rem 0 .35rem;
+      font-size: 12pt;
+      text-transform: uppercase;
+    }
+
+    p {
+      margin: .5rem 0;
+    }
+
+    .cover {
+      display: flex;
+      min-height: 9.5in;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .patient-name {
+      font-size: 22pt;
+      font-weight: 700;
+    }
+
+    .scheduled {
+      margin-top: .5rem;
+      font-size: 14pt;
+    }
+
+    .provider {
+      margin-top: auto;
+      padding-top: 2rem;
+      font-size: 13pt;
+    }
+
+    .header {
+      margin-top: 1.25rem;
+      padding-top: .45rem;
+      color: #ffffff;
+      font-size: 9.5pt;
+      background-image: url('scripps_logo.png');
+      background-repeat: no-repeat;
+      background-position: left;
+      height: 80px;
+    }
+
+    .footer {
+      margin-top: 1.25rem;
+      padding-top: .45rem;
+      border-top: 1px dotted #718096;
+      color: #4a5568;
+      font-size: 9.5pt;
+    }
+
+    .notice {
+      padding: .8rem 1rem;
+      border-left: 5px solid var(--accent);
+      background: var(--light);
+    }
+
+    .toc,
+    .columns,
+    .med-list {
+      columns: 2;
+      column-gap: 2rem;
+    }
+
+    .toc li,
+    .med-list li {
+      margin: .2rem 0;
+    }
+
+    .label {
+      color: var(--primary);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .instruction {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: .75rem;
+      margin: .85rem 0;
+    }
+
+    .instruction>strong {
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .signature-line {
+      display: inline-block;
+      min-width: 300px;
+      border-bottom: 1px solid #000;
+      height: 1.2em;
+      vertical-align: bottom;
+    }
+
+    .initials {
+      float: right;
+      font-size: 9pt;
+    }
+
+    .small {
+      font-size: 9.5pt;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+    }
+
+    th,
+    td {
+      padding: .5rem;
+      border: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--light);
+      color: var(--primary);
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .page {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        box-shadow: none;
+      }
+
+      .footer {
+        page-break-after: always;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 50px;
+      }
+    }
+
+
+    @media (max-width: 650px) {
+      .page {
+        padding: 1.25rem;
+      }
+
+      .toc,
+      .columns,
+      .med-list {
+        columns: 1;
+      }
+
+      .instruction {
+        grid-template-columns: 1fr;
+        gap: .2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Page 1 -->
+  <section class="page cover">
+    <div class="header"></div>
+    <div class="patient-name">myPatientName</div>
+    <div class="scheduled">Scheduled on 10/21/26</div>
+
+    <div class="provider">
+      <strong>Chris Reid, M.D.</strong><br />
+      9834 Genesee Ave, Suite 320<br />
+      La Jolla, CA 92037<br />
+      Chris Reid, M.D. (858) 626-5270
+    </div>
+  </section>
+
+  <!-- Page 2 -->
+  <section class="page">
+    <div class="header"></div>
+    <h1>Surgery Information</h1>
+
+    <h2>Procedure</h2>
+    <p><strong>Left-Sided Abdominally-Based Free Flap Breast Reconstruction</strong></p>
+
+    <h2>Table of Contents</h2>
+    <ol class="toc">
+      <li>Title Page</li>
+      <li>Table of Contents</li>
+      <li>Preparing for Surgery</li>
+      <li>Medications to Avoid</li>
+      <li>Going to the Hospital Operating Room</li>
+      <li>General Surgical Risks</li>
+      <li>Specific Surgical Risks</li>
+      <li>Applicable Health Factors</li>
+      <li>Anesthesia &amp; Other Information</li>
+      <li>Other Risks</li>
+      <li>Consent for Surgery</li>
+      <li>Medications</li>
+      <li>Postoperative Care – Outpatient Surgery</li>
+      <li>Specific Postoperative Instructions</li>
+      <li>Longer-Term Postoperative Instructions</li>
+      <li>As You Heal</li>
+      <li>Specific As You Heal Information</li>
+      <li>Financial Policies</li>
+    </ol>
+
+    <div class="footer">
+      Chris Reid, M.D. · (858) 626-5270
+    </div>
+  </section>
+
+  <!-- Pages 3–4 -->
+  <section class="page">
+    <div class="header"></div>
+    <h2>Preparing for Surgery</h2>
+
+    <div class="instruction">
+      <strong>Starting Now</strong>
+      <div><strong>No smoking</strong> or use of any nicotine-containing products, including lozenges, vaping products,
+        patches, e-cigarettes, or quitting aids. Smoking and nicotine products reduce circulation to the skin and impede
+        healing. You must quit and be completely free of nicotine products for three months prior to surgery and remain
+        free of these products for several months after surgery.</div>
+    </div>
+
+    <div class="instruction">
+      <strong>Do Not Take Aspirin or Ibuprofen</strong>
+      <div>Stop taking medications containing aspirin, ibuprofen, or other anti-inflammatories 10 days before surgery.
+        These drugs can cause bleeding problems during and after surgery. Use acetaminophen-containing medications, such
+        as Tylenol, instead.</div>
+    </div>
+
+    <div class="instruction">
+      <strong>Limit Vitamin E</strong>
+      <div>Discontinue Vitamin E, other than what is in a multivitamin, and any herbal treatments for one week prior to
+        surgery.</div>
+    </div>
+
+    <div class="instruction">
+      <strong>Fill Prescriptions</strong>
+      <div>Have all prescriptions filled before the day of surgery and bring them with you.</div>
+    </div>
+
+    <div class="instruction">
+      <strong>Notify Your Doctor of Illness</strong>
+      <div>If you develop signs of infection or fever prior to surgery, notify your doctor promptly.</div>
+    </div>
+
+    <div class="instruction">
+      <strong>Day Before Surgery</strong>
+      <div>Confirm surgery time. The office will call to confirm the time of surgery. If you will not be at home or at
+        your office, call <strong>(858) 626-5270</strong>.</div>
+    </div>
+
+    <div class="instruction">
+      <strong>Prescriptions</strong>
+      <div>Have prescriptions filled before surgery and make sure the person staying with you knows where your
+        medication is and when to administer it.</div>
+    </div>
+
+    <div class="instruction">
+      <strong>Cleansing</strong>
+      <div>The evening before surgery, shower with CHG soap as instructed, paying particular attention to surgical
+        areas. Do not use CHG soap on the face or eyelids. Do not wear makeup on the day of surgery.</div>
+    </div>
+
+    <div class="instruction">
+      <strong>Hair</strong>
+      <div>You may wash your hair the night or morning before surgery. If you regularly apply chemicals to your hair, do
+        so a few days before surgery.</div>
+    </div>
+
+    <h3>Eating and Drinking</h3>
+    <p>Do not eat or drink anything after 12:00 midnight the night before surgery unless otherwise instructed. Certain
+      medications, such as antihypertensives, may be taken with a small sip of water; ask about these medications during
+      your preoperative workup.</p>
+
+    <h3>Morning of Surgery</h3>
+    <ul>
+      <li>Do not eat or drink anything.</li>
+      <li>Daily medications may be taken with a small sip of water in the early morning.</li>
+      <li>You may brush your teeth, but do not swallow the water.</li>
+      <li>Shower with CHG soap; do not use on face or eyelids.</li>
+      <li>Do not wear moisturizers, creams, lotions, or makeup.</li>
+      <li>Wear comfortable, loose-fitting clothing that does not go over your head.</li>
+      <li>Remove hairpins, wigs, and jewelry. Do not bring valuables.</li>
+    </ul>
+
+    <h3>Caregiver and Arrival</h3>
+    <p>Arrange in advance for someone to bring you home after surgery and remain with you the first night. Going home in
+      a taxi is not acceptable. Report to your surgery location approximately 1–2 hours before surgery. Patients younger
+      than 18 must be accompanied by a parent or legal guardian.</p>
+
+    <h3>Additional Instructions</h3>
+    <ul>
+      <li>Tell the anesthesiologist if you have back, neck, or shoulder issues.</li>
+      <li>Rest at home for at least 24 hours and have someone assist you to the bathroom.</li>
+      <li>Advance to a normal diet as tolerated.</li>
+      <li>Walk as much as you can tolerate, but avoid strenuous activity for 6 weeks and avoid lifting more than 5
+        pounds.</li>
+    </ul>
+
+    <div class="footer">Chris Reid, M.D. · (858) 626-5270</div>
+  </section>
+
+  <!-- Pages 5–7 -->
+  <section class="page">
+    <div class="header"></div>
+    <h2>Medications to Avoid Before and After Surgery</h2>
+
+    <div class="notice">
+      If you are taking medications on these lists, discontinue them 7–10 days before surgery unless specifically
+      instructed otherwise. Only Tylenol should be taken for pain. All medications currently being taken must be
+      specifically cleared by your doctor and nursing staff.
+    </div>
+
+    <h3>Aspirin Medications to Avoid</h3>
+    <p class="small">
+      4-Way Cold Tabs; 5-Aminosalicylic Acid; Acetilsalicylic Acid; Adprin-B products;
+      Alka-Seltzer products; Amigesic; Anacin products; Anexsia w/Codeine; Argesic-SA;
+      Arthra-G; Arthriten products; Arthritis Foundation products; Arthritis Pain Formula;
+      Arthritis Strength; BC Powder; Arthropan; ASA; Asacol; Ascriptin products;
+      Aspergum; Asprimox products; Axotal; Azdone; Azulfidine products; B-A-C;
+      Backache Maximum Strength Relief; Bayer products; Bismatrol products;
+      Buffered Aspirin; Bufferin products; Buffetts 11; Buffex; Butal/ASA/Caff;
+      Butalbital Compound; Cama Arthritis Pain Reliever; Carisoprodol Compound;
+      Cheracol; Choline Magnesium Trisalicylate; Choline Salicylate; Cope; Coricidin;
+      Cortisone medications; Damason-P; Darvon Compound-65; Darvon/ASA; Dipentum;
+      Disalcid; Doan's products; Dolobid; Dristan; Duragesic; Easprin; Ecotrin products;
+      Empirin products; Equagesic; Excedrin products; Fiorgen PF; Fiorinal products;
+      Gelpirin; Genprin; Gensan; Goody's Extra Strength Headache Powders; Halfprin products;
+      Isollyl; Improved Kaodene; Lanorinal; Lortab ASA; Magan; Magnaprin products;
+      Magnesium Salicylate; Magsal; Marnal; Marthritic; Meprobamate; Mesalamine;
+      Methocarbamol; Micrainin; Mobidin; Mobigesic; Momentum; Mono-Gesic;
+      Night-Time Effervescent Cold; Norgesic products; Norwich products; Olsalazine;
+      Orphengesic products; Oxycodone; Pabalate products; P-A-C Pain Reliever Tabs;
+      Panasal; Pentasa; Pepto-Bismol; Percodan products; Phenaphen/Codeine #3;
+      Pink Bismuth; Propoxyphene Compound products; Robaxisal; Rowasa; Roxeprin;
+      Saleto products; Salflex; Salicylate products; Salsalate; Salsitab; Scot-Tussin Original;
+      5-Action; Sine-off; Sinutab; Sodium Salicylate; Sodol Compound; Soma Compound;
+      St. Joseph Aspirin; Sulfasalazine; Supac; Suprax; Synalgos-DC; Talwin; Triaminicin;
+      Tricosal; Trilisate; Tussanil DH; Tussirex products; Ursinus-Inlay; Vanquish;
+      Wesprin; Willow Bark products; Zorprin.
+    </p>
+
+    <h3>Ibuprofen Medications to Avoid</h3>
+    <p class="small">
+      Actron; Acular (ophthalmic); Advil products; Aleve; Anaprox products; Ansaid;
+      Cataflam; Children's Advil; Clinoril; Daypro; Diclofenac; Dimetapp Sinus;
+      Dristan Sinus; Etodolac; Feldene; Fenoprofen; Flurbiprofen; Genpril; Haltran;
+      IBU; Ibuprin; Ibuprofen; Ibuprohm; Indochron E-R; Indocin products;
+      Indomethacin products; Ketoprofen; Ketorolac; Lodine; Meclofenamate; Meclomen;
+      Mefenamic Acid; Menadol; Midol products; Motrin products; Nabumetone;
+      Nalfon products; Naprelan; Naprosyn products; Naprox X; Naproxen; Nuprin;
+      Ocufen (ophthalmic); Orudis products; Oruvail; Oxaprozin; Piroxicam; Ponstel;
+      Profenal; Relafen; Rhinocaps; Sine-Aid products; Sulindac; Suprofen;
+      Tolectin products; Tolmetin; Toradol; Voltaren.
+    </p>
+
+    <h3>Other Medications to Avoid</h3>
+    <p class="small">
+      4-Way w/Codeine; A.C.A.; A-A Compound; Accutrim; Actifed; Anexsia;
+      Anisindione; Anturane; Arthritis Bufferin; BC Tablets; Clinoril C; Contac;
+      Coumadin; Dalteparin injection; Dicumerol; Dipyridamole; Emagrin;
+      Enoxaparin injection; Fragmin injection; Furadantin; Garlic; Heparin;
+      Hydrocortisone; Isollyl; Lovenox injection; Macrodantin; Mellaril; Miradon;
+      Mounjaro; Opasal; Ozempic; Pan-PAC; Pentoxyfylline; Persantine;
+      Phenylpropanolamine; Prednisone; Protamine; Pyrroxate; Ru-Tuss; Rybelsus;
+      Salatin; Semaglutide; Sinex; Sofarin; Soltice; Sparine; Stelazine;
+      Sulfinpyrazone; Tenuate; Tenuate Dospan; Thorazine; Ticlid; Ticlopidine;
+      Tirzepatide; Trental; Ursinus; Vibramycin; Vitamin E; Warfarin; Wegovy; Zepbound.
+    </p>
+
+    <h3>Tricyclic Antidepressants to Avoid</h3>
+    <p class="small">
+      Adapin; Amitriptyline; Amoxapine; Anafranil; Asendin; Aventyl; Clomipramine;
+      Desipramine; Doxepin; Elavil; Endep; Etrafon products; Imipramine; Janimine;
+      Limbitrol products; Ludiomil; Maprotiline; Norpramin; Nortriptyline; Pamelor;
+      Pertofrane; Protriptyline; Sinequan; Surmontil; Tofranil; Triavil; Trimipramine; Vivactil.
+    </p>
+
+    <h3>Herbal Medications to Avoid</h3>
+    <p>Ginkgo Biloba; Ginseng; St. John's Wort.</p>
+
+    <div class="footer">Chris Reid, M.D. · (858) 626-5270</div>
+  </section>
+
+  <!-- Page 8 -->
+  <section class="page">
+    <div class="header"></div>
+    <h2>Going to the Hospital Operating Room</h2>
+
+    <h3>The Operating Suite</h3>
+    <p>Going to the operating room is not a normal experience for most people. Dr. Reid and staff recognize the natural
+      anxiety patients may experience. Your surgery will be performed in an operating suite by specialists using modern
+      equipment and techniques.</p>
+
+    <p>The team may include a board-certified anesthesiologist, trained surgical assistant, nurses, and sometimes a
+      Physician Assistant. Once you enter the operating room, staff will work to make you feel secure and comfortable.
+      An intravenous drip will be started, medications to make you drowsy will be administered, and monitoring devices
+      will be connected to ensure your safety.</p>
+
+    <h3>The Recovery Room</h3>
+    <p>After surgery is completed and dressings are in place, you will be moved to the recovery room. You will remain
+      connected to monitoring equipment, and fully trained recovery-room nurses will remain with you. These nurses are
+      certified for advanced cardiac life support.</p>
+
+    <p>When your initial recovery is complete and your vital signs are stable, you will be transported back to your
+      room. Most patients have very little memory of their time in the recovery room.</p>
+
+    <div class="footer">Chris Reid, M.D. · (858) 626-5270</div>
+  </section>
+
+  
+
+  <!-- Page 9 -->
+  <section class="page">
+    <div class="header"></div>
+    <h2>Medications</h2>
+
+    <h3>General Information</h3>
+    <p>The doctor and nursing staff have given you prescriptions for your comfort and care. It is important that you use
+      medications as directed unless you experience abnormal symptoms that may be related to medication use.</p>
+
+    <p>Symptoms such as itching, rash, wheezing, or tightness in the throat may be caused by an allergy. If these occur,
+      discontinue all medications and call the office for instructions.</p>
+
+    <h3>Instructions</h3>
+    <p>Follow all medication instructions provided by your physician and nursing staff.</p>
+
+    <div class="footer">Chris Reid, M.D. · (858) 626-5270</div>
+  </section>
+
+  <!-- Pages 10–11 -->
+  <section class="page">
+    <div class="header"></div>
+    <h2>Postoperative Care – Outpatient Surgery</h2>
+
+    <div class="instruction">
+      <strong>First 48 Hours</strong>
+      <div><strong>Very important:</strong> If you have excessive bleeding, pain, or swelling, call the office at
+        <strong>(858) 626-5270</strong>, day or night.
+      </div>
+    </div>
+
+    <div class="instruction">
+      <strong>First 24 Hours</strong>
+      <div>A family member or friend must drive you home because you have been sedated. Someone should stay with you
+        overnight.</div>
+    </div>
+
+    <div class="instruction">
+      <strong>Dressings</strong>
+      <div>You will receive specific instructions regarding dressings. Do not alter dressings unless instructed to do
+        so.</div>
+    </div>
+
+    <div class="instruction">
+      <strong>Activity</strong>
+      <div>Take it easy and avoid straining. Do not perform housework, rearrange the attic, or engage in activities that
+        may increase bleeding, swelling, or bruising.</div>
+    </div>
+
+    <div class="instruction">
+      <strong>Ice Packs</strong>
+      <div>Cold or ice packs may reduce swelling, bruising, and pain. Use frozen peas or ice in a zip-lock bag. If ice
+        feels uncomfortable, use it less often.</div>
+    </div>
+
+    <div class="instruction">
+      <strong>Diet</strong>
+      <div>If you have nausea, carbonated soda and dry crackers may settle your stomach. If nausea is severe, use
+        prescribed medication. Start with liquids and bland foods, then progress to a regular diet as tolerated.</div>
+    </div>
+
+    <div class="instruction">
+      <strong>Smoking</strong>
+      <div>Do not smoke during the first 10 days after surgery.</div>
+    </div>
+
+    <div class="instruction">
+      <strong>Alcohol</strong>
+      <div>Do not drink alcohol until you have stopped taking prescription pain medication.</div>
+    </div>
+
+    <div class="instruction">
+      <strong>Driving</strong>
+      <div>Do not drive for at least 2 days after general anesthesia or intravenous sedation, or while taking
+        prescription pain medication.</div>
+    </div>
+
+    <h2>Specific Postoperative Instructions</h2>
+    <p><strong>Dressing:</strong> Dr. Reid and staff will advise how long the dressing should remain in place. After
+      dressing removal, keep the incision and surrounding skin clean with soap and water. Getting the incision wet does
+      no harm. A light application of antibiotic ointment, such as Bacitracin or equivalent, may be advised for several
+      days.</p>
+
+    <p><strong>Avoid Injury:</strong> Direct injury, stretch, or tension to the new wound can break sutures and pull
+      wound edges apart.</p>
+
+    <p><strong>Bleeding:</strong> If excessive bleeding occurs, apply direct pressure for 10–20 minutes. If bleeding
+      persists, call the office at <strong>(858) 626-7250</strong>.</p>
+
+    <p><strong>Ice Packs:</strong> Intermittent application of an ice bag, soft pack of frozen peas, or similar cold
+      pack may reduce discomfort and swelling.</p>
+
+    <h2>Longer-Term Postoperative Instructions</h2>
+    <p><strong>Activity/Sports:</strong> Avoid straining or aerobic activity for at least 3 weeks. Do not resume
+      strenuous exercise for 4–6 weeks unless cleared by Dr. Reid.</p>
+    <p><strong>Driving:</strong> You may resume driving when able, but wait at least 2 days and ensure that pain does
+      not inhibit your reflexes.</p>
+    <p><strong>Sexual Activity:</strong> Resume as your body allows, applying the same activity restrictions noted
+      above.</p>
+    <p><strong>Sun Exposure:</strong> Fresh scars may darken with sun exposure. Use sunscreen and take added precautions
+      if the area is numb.</p>
+    <p><strong>Work:</strong> Follow the plan agreed upon with Dr. Reid.</p>
+
+    <div class="footer">Chris Reid, M.D. · (858) 626-5270</div>
+  </section>
+
+  <!-- Page 12 -->
+  <section class="page">
+    <div class="header"></div>
+    <h2>As You Heal</h2>
+
+    <h3>Family &amp; Friends</h3>
+    <p>Support from family and friends can be helpful. Because others may not understand what constitutes a normal
+      postoperative course, their comments may unintentionally create emotional turmoil. Trust the guidance of your
+      surgeon and care team when discussing your progress.</p>
+
+    <h3>Depression</h3>
+    <p>Patients may experience a brief period of let-down or depression after cosmetic surgery. Some may have expected
+      to feel and look better immediately, even while understanding that healing takes time. These feelings usually
+      resolve as healing occurs.</p>
+
+    <h3>Healing</h3>
+    <p>Healing varies based on genetic background, overall health, lifestyle, exercise, diet, smoking, drinking, and
+      other factors. Dr. Reid can facilitate, but cannot accelerate, the healing process. Your cooperation and close
+      attention to instructions are important.</p>
+
+    <h3>Following Instructions</h3>
+    <p>Following verbal and written instructions promotes healing and helps prevent events that may interfere with
+      recovery. You are a partner in this process and have a responsibility to follow instructions carefully.</p>
+
+    <h3>Complications</h3>
+    <p>Unexpected occurrences are infrequent. When they occur, they are seldom a consequence of malpractice and are more
+      often related to variable healing capacity or failure to follow instructions. The office will assist you through
+      any difficulties.</p>
+
+    <div class="footer">Chris Reid, M.D. · (858) 626-5270</div>
+  </section>
+
+  <!-- Pages 13–14 -->
+  <section class="page">
+    <div class="header"></div>
+    <h2>Financial Policies</h2>
+
+    <p>Financial coordinators are available to discuss payment options and potential insurance benefits.</p>
+
+    <h3>Payment Options</h3>
+    <p>Payment for cosmetic plastic surgery is due in full at the preoperative visit. A $500 fee is due upon booking and
+      will be applied toward the total amount due.</p>
+
+    <ul>
+      <li><strong>Cash or Check:</strong> Cashier's check only. Cash and personal checks are not accepted.</li>
+      <li><strong>Credit Cards:</strong> Visa, MasterCard, Discover, or American Express.</li>
+      <li><strong>Financing Plans:</strong> Financing plans are not offered at this time.</li>
+    </ul>
+
+    <h3>Insurance Coverage</h3>
+    <p>Benefits paid by insurance companies for plastic surgery vary by carrier and plan. The office makes every effort
+      to determine coverage, projected insurance payment, and required co-payment in advance. The patient remains
+      ultimately responsible for the full payment of the account.</p>
+
+    <h3>Cancellation Policy</h3>
+    <p>If surgery is canceled after the preoperative visit but more than 21 business days before surgery, you are
+      entitled to a full refund. If surgery is canceled 21 business days or fewer before surgery, payment will be
+      refunded except for $500.00. That amount may be applied to rescheduled surgery or used for processing fees if
+      surgery is not rescheduled within 30 days.</p>
+
+    <p>If you have questions or need financial assistance, please ask <strong>Nayeli Alvarado</strong> for help.</p>
+
+    <div class="footer">Chris Reid, M.D. · (858) 626-7250</div>
+  </section>
+
+  <!-- Pages 15–16 -->
+  <section class="page">
+    <div class="header"></div>
+    <h2>General Surgical Risks</h2>
+
+    <h3>About Risks</h3>
+    <p>All surgeries have some degree of risk. The care team will use its expertise and knowledge to avoid complications
+      whenever possible. Most complications extend the recovery period rather than permanently affecting the final
+      result.</p>
+
+    <h3>Normal Symptoms</h3>
+    <ul>
+      <li><strong>Swelling and Bruising:</strong> Moderate swelling and bruising are normal. Severe swelling or bruising
+        may indicate bleeding or infection.</li>
+      <li><strong>Discomfort and Pain:</strong> Mild to moderate discomfort is normal. If severe pain is not relieved by
+        medication, call <strong>(858) 626-5270</strong>.</li>
+      <li><strong>Crusting Along Incision Lines:</strong> Usually treated with antibiotic ointment.</li>
+      <li><strong>Numbness:</strong> Sensation generally returns over 2–3 months as nerve endings heal.</li>
+      <li><strong>Itching:</strong> Itching and occasional electrical sensations may occur as nerve endings heal.</li>
+      <li><strong>Inflammation and Infection:</strong> May require antibiotic ointment, oral antibiotics, or drainage.
+      </li>
+    </ul>
+
+    <h3>Common Risks</h3>
+    <ul>
+      <li><strong>Hematoma:</strong> Blood collection under the skin; larger hematomas may require aspiration, drainage,
+        or surgery.</li>
+      <li><strong>Redness of Scars:</strong> New scars are commonly red, dark pink, or purple. Scars may appear worse
+        before improving.</li>
+      <li><strong>Thick, Wide, or Depressed Scars:</strong> May require steroid injection, silicone sheeting, or
+        revision surgery.</li>
+      <li><strong>Wound Separation or Delayed Healing:</strong> May occur due to inflammation, infection, tension, poor
+        circulation, smoking, or external pressure.</li>
+      <li><strong>Sensitivity or Allergy:</strong> Reactions to soaps, ointments, tape, or sutures may occur.</li>
+      <li><strong>Increased Risk for Smokers:</strong> Smoking increases the risk of skin loss and poor healing.</li>
+      <li><strong>Injury to Deeper Structures:</strong> Blood vessels, nerves, or muscles may rarely be injured.</li>
+    </ul>
+
+    <h3>Rarer Complications</h3>
+    <p>Rare but serious complications include pulmonary embolism, severe medication reactions, cardiac arrhythmia, heart
+      attack, and hyperthermia. Failure to disclose pertinent medical information may cause serious problems during
+      surgery.</p>
+
+    <h3>Unsatisfactory Results and Revision Surgery</h3>
+    <p>Procedures are performed to improve a condition, problem, or appearance, but results may not always be acceptable
+      to the patient or surgeon. Asymmetry, poor healing, or dissatisfaction may require secondary treatment or
+      revisional surgery. Rarely, problems may be permanent.</p>
+
+    <div class="footer">
+      Chris Reid, M.D. · (858) 626-5270
+      <span class="initials">Initials: ____________</span>
+    </div>
+  </section>
+
+  <!-- Page 17 -->
+  <section class="page">
+    <div class="header"></div>
+    <h2>Specific Surgical Risks</h2>
+
+    <h3>Excision of Skin Tumors &amp; Cysts</h3>
+    <p><strong>Incomplete Removal:</strong> Some skin tumors have invisible margins and cysts may be poorly defined.
+      Occasionally, pathology results indicate that a second procedure is necessary to ensure complete removal.</p>
+
+    <p><strong>Unsightly Scar:</strong> Even with the best techniques, scars may heal thicker or wider than desired.
+      Time may improve scars, but revision surgery is occasionally recommended.</p>
+
+    <p><strong>Painful Scar:</strong> Most healed scars are painless. Scars on fingertips, feet, lips, and other
+      sensitive areas may remain tender longer.</p>
+
+    <p><strong>Skin Cancer:</strong> Most skin tumors are not malignant. If pathology reveals basal cell or squamous
+      cell cancer, complete excision is usually the only surgery needed. Malignant melanoma is more aggressive and may
+      require further surgery or systemic treatment.</p>
+
+    <p><strong>Recurrence and Spread:</strong> Skin cancers can recur after excision. Aggressive cancers, especially
+      melanoma, may spread to other areas of the body and can be life-threatening.</p>
+
+    <h3>Alternatives</h3>
+    <p>Benign lesions may be left untreated with little risk. Suspicious or proven cancers may also be treated with
+      electro-desiccation, cautery, X-ray therapy, anti-cancer creams, peels, or laser resurfacing when appropriate.</p>
+
+    <div class="footer">
+      Chris Reid, M.D. · (858) 626-5270
+      <span class="initials">Initials: ____________</span>
+    </div>
+  </section>
+
+  <!-- Page 18 -->
+  <section class="page">
+    <div class="header"></div>
+    <h2>Applicable Health Factors</h2>
+
+    <h3>Consent for Special Medical Conditions Not Applicable</h3>
+    <p>Instructions for special medical conditions are not necessary.</p>
+
+    <div class="footer">
+      Chris Reid, M.D. · (858) 626-7250
+      <span class="initials">Initials: ____________</span>
+    </div>
+  </section>
+
+  <!-- Page 19 -->
+  <section class="page">
+    <div class="header"></div>
+    <h2>Anesthesia &amp; Other Information</h2>
+
+    <h3>General Anesthesia</h3>
+    <p>When general anesthesia is used, you will be asleep and under the care of an anesthesiologist throughout the
+      operation. You will be connected to monitors and an intravenous catheter. After breathing pure oxygen, a
+      quick-acting sedative will be administered. An endotracheal tube may be placed to ensure that breathing is
+      unimpeded.</p>
+
+    <p>Modern monitoring equipment continuously tracks oxygen level, carbon dioxide, anesthetic gas, heart rate, and
+      blood pressure. The anesthesiologist will focus on your safety throughout the procedure and will treat significant
+      changes immediately.</p>
+
+    <p>Your anesthesiologist will discuss the specific risks of general anesthesia before surgery.</p>
+
+    <h2>Other Risks</h2>
+    <p>The common and less common risks of surgery have been outlined in this packet. Not every possible complication
+      can be listed. A problem may occur even if it is not specifically discussed here.</p>
+
+    <p>I acknowledge that the risks and complications of surgery have been explained and discussed with me in detail by
+      Dr. Reid and the nursing staff. I have had an opportunity to ask questions and have received answers to my
+      concerns.</p>
+
+    <p>
+      Signature: <span class="signature-line"></span>
+      &nbsp; Date: <span class="signature-line" style="min-width:130px"></span>
+    </p>
+    <p>
+      Preoperative Nurse Signature:
+      <span class="signature-line" style="min-width:380px"></span>
+    </p>
+  </section>
+
+  <!-- Pages 20–21 -->
+  <section class="page">
+    <div class="header"></div>
+    <h2>Consent for Surgery</h2>
+
+    <p>
+      I, <strong>myPatientName</strong>, desire <strong>Chris Reid, M.D.</strong>, and such assistants as may be
+      assigned by him, to perform the elective procedure(s) of:
+    </p>
+
+    <div class="notice center">
+      <strong>Left-Sided Abdominally-Based Free Flap Breast Reconstruction</strong>
+    </div>
+
+    <p>The nature and purpose of the operation(s), possible alternative methods of treatment, including no
+      treatment/surgery, risks, and possible complications have been fully explained to me by Chris Reid, M.D. during my
+      preoperative consultation.</p>
+
+    <p>I have been advised that all surgery involves general risks, including but not limited to bleeding, infection,
+      nerve or tissue damage and, rarely, cardiac arrest, death, or other serious bodily injury. I acknowledge that no
+      guarantees or assurances have been made regarding the results that may be obtained.</p>
+
+    <p>I understand that anesthesia carries risks. I consent to administration of anesthesia by Chris Reid, M.D. or a
+      qualified anesthesiologist and to the use of anesthetics deemed advisable.</p>
+
+    <p>I understand that unforeseen conditions may be revealed during the operation that necessitate extension of the
+      original procedure. I authorize my doctor and/or selected assistants to perform necessary and desirable
+      procedures, including services of pathologists, radiologists, or a laboratory.</p>
+
+    <p>I understand that computer-generated documents or electronically altered images, if used, are for illustration
+      and discussion only and do not provide an expressed or implied warranty as to final appearance.</p>
+
+    <p>I give permission for photographs to be taken before, during, and after surgery for documentation purposes only.
+    </p>
+
+    <p>I agree to keep my doctor informed of changes in my permanent address and to cooperate with aftercare until
+      discharged from care.</p>
+
+    <p>By signing this consent, I certify that I understand the risks, benefits, and alternatives to my procedure(s) and
+      that I have discussed them with Chris Reid, M.D.</p>
+
+    <hr />
+
+    <p>Please do not sign this consent form if you have questions regarding your procedure(s). Advise a staff member so
+      arrangements can be made for Chris Reid, M.D. to discuss your concerns.</p>
+
+    <p>
+      Signature: <span class="signature-line"></span>
+      &nbsp; Date: <span class="signature-line" style="min-width:130px"></span>
+    </p>
+
+    <p>
+      Witness: <span class="signature-line"></span>
+      &nbsp; Relationship: <span class="signature-line" style="min-width:180px"></span>
+    </p>
+
+    <div class="footer">
+      Chris Reid, M.D. · (858) 626-5270
+    </div>
+  </section>
+
+  <!-- Page 22 -->
+  <section class="page">
+    <div class="header"></div>
+    <h2>Emotional &amp; Physical Reactions</h2>
+
+    <h3>Emotional Roller Coaster After Cosmetic Surgery</h3>
+    <p>Cosmetic surgery affects each person differently. The following is a general outline of feelings patients may
+      experience during recovery:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Timeframe</th>
+          <th>Common Reactions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Immediately After Surgery</td>
+          <td>Feeling “zonked,” tired, scared, irritated, impatient, or uncertain about what comes next.</td>
+        </tr>
+        <tr>
+          <td>First Week</td>
+          <td>Low energy, bruising, swelling, discomfort, emotional sensitivity, and possible sadness or frustration.
+          </td>
+        </tr>
+        <tr>
+          <td>Second Week</td>
+          <td>Gradual improvement in energy and appearance. Some patients begin to feel good, while others may have
+            delayed emotional reactions.</td>
+        </tr>
+        <tr>
+          <td>Third Week and Beyond</td>
+          <td>Increasing confidence, improved appearance, positive reactions from others, and continued healing.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Recovery Support</h3>
+    <p>Do not plan taxing activities for at least a week after surgery. You may tire easily, want to rest more often,
+      and find usual activities more difficult. Bruising, swelling, tiredness, and discomfort during the first few days
+      are expected.</p>
+
+    <p>Select a supportive caregiver who will be warm, caring, and available to help. The support person may also become
+      tired by the end of the first week and may need additional assistance.</p>
+
+    <h3>Physical Healing Curve</h3>
+    <ul>
+      <li><strong>Days 1–3:</strong> Swelling, bruising, and discomfort are often most noticeable.</li>
+      <li><strong>1 Week:</strong> Bruising begins to improve; stitches may be removed depending on procedure.</li>
+      <li><strong>2–3 Weeks:</strong> Continued decrease in bruising and swelling; energy often improves.</li>
+      <li><strong>1 Month:</strong> Appearance often looks better, though tightness and healing may continue.</li>
+      <li><strong>3 Months to 1 Year:</strong> Nature's healing process continues; scars and swelling continue to
+        mature.</li>
+    </ul>
+
+    <div class="footer">End of General Pre-Op Packet</div>
+  </section>
+
+</body>
+
+</html>

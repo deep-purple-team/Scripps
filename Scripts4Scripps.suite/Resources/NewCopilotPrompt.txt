@@ -1,0 +1,32 @@
+Purpose:
+Create two html documents which, when combined and printed via WeasyPrint, represent a professional quality printed
+document as a PDF that can be given to patients. The two html documents should be named Pre-opPacketPart1V3.html and
+Pre-opPacketPart2V3.html. The documents should be based on the existing Pre-opPacketPart1V2.html and
+Pre-opPacketPart2V2.html files, respectively, but should include the following changes:
+1. The stylesheet should be externalized into a single shared stylesheet named Pre-opPacketStylesV3.css. The stylesheet
+should only include elements and selectors that are referenced by one or both of the html files. The stylesheet should
+be commented to provide explicit explanations of the function of each element and selector.
+2. The "Proposed Surgery" section should be added to both html documents, and should include the variable
+myProposedSurgery. The "Procedures" section should be removed from both html documents, and any references to the
+variables myProcedureTitle1, myProcedureSubtitle1, myProcedureTitle2, and myProcedureSubtitle2 should also be removed
+from both html documents.
+3. Both html documents and the external stylesheet should be commented to provide explicit explanations of the function
+of each element and selector.
+4. The logo that appears in the header of the part1 html document should be centered horizontally on the page. For the
+remaining pages of the part1 document and for all pages of the part2 document, the logo should be aligned to the left
+side of the page. The logo should be scaled to a width of 200px while maintaining its aspect ratio.
+5. The consent form that appears in the part2 html document should duplicated such that it appears on two consecutive
+pages, with the first page containing the original consent form and the second page containing a copy of the consent
+form.
+6. Pagination should be added to both html documents, with page numbers appearing in the footer of each page. The page
+numbers should be centered horizontally on the page and should be formatted as "- X -", where X is the current page
+number.
+7. Pagination should reset to 1 at the beginning of each html document, and should NOT continue sequentially across both
+html documents when they are combined into a single PDF.
+8. The footer of the part2 html document should include "Initials: ________" on the right side of the page. The footer
+should be aligned to the bottom of the page, and should not overlap with any other content on the page.
+9. Paragraphs throughout both html documents should avoid breaking across pages when printed. If a paragraph does not
+fit entirely on the current page, it should be moved to the top of the next page.
+10. The risks/instructions section of the part2 document should be formatted such that each risk/instruction title is
+left-aligned and bolded, with the corresponding description bullets arranged as a column of text to the right of the
+title. The title and initial description bullet should be aligned vertically.

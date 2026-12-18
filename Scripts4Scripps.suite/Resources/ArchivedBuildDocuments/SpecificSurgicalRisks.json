@@ -1,0 +1,64 @@
+{
+  "sections": [
+    {
+      "id": "001",
+      "subsections": [
+        {
+          "proceduretitle": "Breast Augmentation",
+          "risks": [
+            {
+              "title": "Capsular Contracture",
+              "description": "Scar tissue tightens and squeezes the breast implant, leading to breast firmness, pain, distortion, or a compressed shape."
+            },
+            {
+              "title": "Implant Rupture or Deflation",
+              "description": "Saline implants deflate visibly and rapidly when torn, whereas silicone gel-filled implants can experience silent ruptures that require an ultrasound or MRI to detect."
+            },
+            {
+              "title": "Changes in Sensation",
+              "description": "Numbness, tingling, or increased sensitivity can develop in the breast tissue or nipple, which is often temporary but can be permanent."
+            },
+            {
+              "title": "Asymmetry or Malposition",
+              "description": "The breasts may heal unequally, or the implants can shift, drop, or rotate out of their original pocket."
+            },
+            {
+              "title": "Rippling or Wrinkling",
+              "description": "The outer shell of the implant can become visibly or tactilely rippled under the skin, especially with saline or thinner tissue coverage."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "002",
+      "subsections": [
+        {
+          "proceduretitle": "Excision of Skin Tumors & Cysts",
+          "risks": [
+            {
+              "title": "Incomplete Removal",
+              "description": "Some skin tumors have invisible margins and cysts may be poorly defined. Occasionally, pathology results indicate that a second procedure is necessary to ensure complete removal."
+            },
+            {
+              "title": "Unsightly Scar",
+              "description": "Even with the best techniques, scars may heal thicker or wider than desired. Time may improve scars, but revision surgery is occasionally recommended."
+            },
+            {
+              "title": "Painful Scar",
+              "description": "Most healed scars are painless. Scars on fingertips, feet, lips, and other sensitive areas may remain tender longer."
+            },
+            {
+              "title": "Skin Cancer",
+              "description": "Most skin tumors are not malignant. If pathology reveals basal cell or squamous cell cancer, complete excision is usually the only surgery needed. Malignant melanoma is more aggressive and may require further surgery or systemic treatment."
+            },
+            {
+              "title": "Recurrence and Spread",
+              "description": "Skin cancers can recur after excision. Aggressive cancers, especially melanoma, may spread to other areas of the body and can be life-threatening."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

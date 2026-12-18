@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>General Pre-Op Packet</title>
+  <style>
+    :root {
+      --primary: #173f5f;
+      --accent: #20639b;
+      --light: #f4f7fa;
+      --border: #cbd5df;
+      --text: #1e2933;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: #e8edf2;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11pt;
+      line-height: 1.45;
+    }
+
+    .page {
+      width: min(8.5in, 100%);
+      max-height: 10.5in;
+      margin: .25in;
+      margin-right: .5in;
+      padding: 0.25in;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    h1,
+    h2,
+    h3 {
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    h1 {
+      margin: 0 0 1.25rem;
+      font-size: 26pt;
+      letter-spacing: .04em;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      padding-bottom: .35rem;
+      border-bottom: 2px solid var(--accent);
+      font-size: 18pt;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    h3 {
+      margin: 1.1rem 0 .35rem;
+      font-size: 12pt;
+      text-transform: uppercase;
+    }
+
+    p {
+      margin: .5rem 0;
+    }
+
+    .cover {
+      display: flex;
+      min-height: 9.5in;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .patient-name {
+      font-size: 22pt;
+      font-weight: 700;
+    }
+
+    .scheduled {
+      margin-top: .5rem;
+      font-size: 14pt;
+    }
+
+    .provider {
+      margin-top: auto;
+      padding-top: 2rem;
+      font-size: 13pt;
+    }
+
+    .print-header,
+    .print.footer {
+      display: none;
+    }
+
+    .header {
+      margin-top: 1.25rem;
+      padding-top: .45rem;
+      color: #ffffff;
+      font-size: 9.5pt;
+      background-image: url('scrippslogo_new.png');
+      background-repeat: no-repeat;
+      background-position: left;
+      height: 80px;
+    }
+
+    .footer {
+      display: none;
+      margin-top: 1.25rem;
+      padding-top: .45rem;
+      border-top: 1px dotted #718096;
+      color: #4a5568;
+      font-size: 9.5pt;
+    }
+
+    .notice {
+      padding: .8rem 1rem;
+      border-left: 5px solid var(--accent);
+      background: var(--light);
+    }
+
+    .toc,
+    .columns,
+    .med-list {
+      columns: 2;
+      column-gap: 2rem;
+    }
+
+    .toc li,
+    .med-list li {
+      margin: .2rem 0;
+    }
+
+    .label {
+      color: var(--primary);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .instruction {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: .75rem;
+      margin: .85rem 0;
+    }
+
+    .instruction>strong {
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .signature-line {
+      display: inline-block;
+      min-width: 300px;
+      border-bottom: 1px solid #000;
+      height: 1.2em;
+      vertical-align: bottom;
+    }
+
+    .initials {
+      float: right;
+      font-size: 9pt;
+    }
+
+    .small {
+      font-size: 9.5pt;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+    }
+
+    th,
+    td {
+      padding: 2px 1px;
+      border: 0px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--light);
+      color: var(--primary);
+    }
+
+    @page {
+      size: letter portrait;
+      margin: 0.25in;
+
+    }
+
+    @media print {
+      @page {
+        size: letter;
+        margin: 10% 10% 10% 10%;
+        /* Makes room for headers/footers */
+
+        /* Assigns a dynamic page number counter to the bottom center */
+        @bottom-center {
+          content: " - " counter(page) " - ";
+          font-family: Arial, sans-serif;
+          font-size: 10pt;
+          color: #555;
+          margin-bottom: 0.5in;
+        }
+
+        /* Assigns a dynamic page number counter to the bottom center */
+        @bottom-right {
+          content: "Initials: ______";
+          font-family: Arial, sans-serif;
+          font-size: 10pt;
+          color: #555;
+          margin-bottom: 0.5in;
+          margin-right: 0.5in;
+        }
+
+
+      }
+
+      .print-header {
+        display: block;
+        position: fixed;
+        top: .5in;
+        left: .5in;
+        right: 0;
+        height: 50px;
+        background-color: #f5f5f5;
+        text-align: left;
+        line-height: 50px;
+        font-weight: bold;
+      }
+
+      .print-footer {
+        content: "Page " counter(page);
+        bottom: .5in;
+        left: .5in;
+        right: .5in;
+        height: 5px;
+        text-align: center;
+        line-height: 5px;
+        font-weight: bold;
+      }
+
+      thead {
+        display: table-header-group;
+        /* Forces repeat on every page */
+      }
+
+      /* Creates a blank buffer space so body content doesn't get cut off under the fixed header */
+      .header-spacer {
+        height: 70px;
+      }
+
+      tfoot {
+        display: table-header-group;
+        /* Forces repeat on every page */
+      }
+
+      /* Creates a blank buffer space so body content doesn't get cut off under the fixed header */
+      .footer-spacer {
+        height: 70px;
+      }
+    }
+
+
+    @media (max-width: 650px) {
+      .page {
+        padding: 1.25rem;
+      }
+
+      .toc,
+      .columns,
+      .med-list {
+        columns: 1;
+      }
+
+      .instruction {
+        grid-template-columns: 1fr;
+        gap: .2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- This is the actual header that will be visually fixed to the top of each page -->
+  <div class="print-header">
+    <img src="scrippslogo_new.png" alt="Scripps Health Logo" style="height: 50px; vertical-align: left;" />
+  </div>
+
+  <!-- Main Content Table Structure -->
+  <table>
+    <thead>
+      <tr>
+        <td>
+          <!-- Keeps main body content from sliding behind the fixed header -->
+          <div class="header-spacer"></div>
+        </td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <!-- Your multi-page document content goes here -->
+          <main class="content">
+
+            <!-- Page 1 -->
+            <section class="page">
+              <h1>General Surgical Risks</h1>
+
+              <h2>About Risks</h2>
+              <p>All surgeries have some degree of risk. The care team will use its expertise and knowledge to avoid
+                complications
+                whenever possible. Most complications extend the recovery period rather than permanently affecting the
+                final
+                result.</p>
+
+              <h3>Normal Symptoms</h3>
+              <ul>
+                <li><strong>Swelling and Bruising:</strong> Moderate swelling and bruising are normal. Severe swelling
+                  or bruising
+                  may indicate bleeding or infection.</li>
+                <li><strong>Discomfort and Pain:</strong> Mild to moderate discomfort is normal. If severe pain is not
+                  relieved by
+                  medication, call <strong>myProviderPhoneNumber</strong>.</li>
+                <li><strong>Crusting Along Incision Lines:</strong> Usually treated with antibiotic ointment.</li>
+                <li><strong>Numbness:</strong> Sensation generally returns over 2–3 months as nerve endings heal.</li>
+                <li><strong>Itching:</strong> Itching and occasional electrical sensations may occur as nerve endings
+                  heal.</li>
+                <li><strong>Inflammation and Infection:</strong> May require antibiotic ointment, oral antibiotics, or
+                  drainage.
+                </li>
+              </ul>
+
+              <h3>Common Risks</h3>
+              <ul>
+                <li><strong>Hematoma:</strong> Blood collection under the skin; larger hematomas may require aspiration,
+                  drainage,
+                  or surgery.</li>
+                <li><strong>Redness of Scars:</strong> New scars are commonly red, dark pink, or purple. Scars may
+                  appear worse
+                  before improving.</li>
+                <li><strong>Thick, Wide, or Depressed Scars:</strong> May require steroid injection, silicone sheeting,
+                  or
+                  revision surgery.</li>
+                <li><strong>Wound Separation or Delayed Healing:</strong> May occur due to inflammation, infection,
+                  tension, poor
+                  circulation, smoking, or external pressure.</li>
+                <li><strong>Sensitivity or Allergy:</strong> Reactions to soaps, ointments, tape, or sutures may occur.
+                </li>
+                <li><strong>Increased Risk for Smokers:</strong> Smoking increases the risk of skin loss and poor
+                  healing.</li>
+                <li><strong>Injury to Deeper Structures:</strong> Blood vessels, nerves, or muscles may rarely be
+                  injured.</li>
+              </ul>
+
+              <h3>Rarer Complications</h3>
+              <p>Rare but serious complications include pulmonary embolism, severe medication reactions, cardiac
+                arrhythmia, heart
+                attack, and hyperthermia. Failure to disclose pertinent medical information may cause serious problems
+                during
+                surgery.</p>
+
+              <h3>Unsatisfactory Results and Revision Surgery</h3>
+              <p>Procedures are performed to improve a condition, problem, or appearance, but results may not always be
+                acceptable
+                to the patient or surgeon. Asymmetry, poor healing, or dissatisfaction may require secondary treatment
+                or
+                revisional surgery. Rarely, problems may be permanent.</p>
+            </section>
+
+            <!-- Page 2 -->
+            <section class="page">
+
+              <h1>Specific Surgical Risks</h1>
+
+              <h2>Excision of Skin Tumors &amp; Cysts</h2>
+              <p><strong>Incomplete Removal:</strong> Some skin tumors have invisible margins and cysts may be poorly
+                defined.
+                Occasionally, pathology results indicate that a second procedure is necessary to ensure complete
+                removal.</p>
+
+              <p><strong>Unsightly Scar:</strong> Even with the best techniques, scars may heal thicker or wider than
+                desired.
+                Time may improve scars, but revision surgery is occasionally recommended.</p>
+
+              <p><strong>Painful Scar:</strong> Most healed scars are painless. Scars on fingertips, feet, lips, and
+                other
+                sensitive areas may remain tender longer.</p>
+
+              <p><strong>Skin Cancer:</strong> Most skin tumors are not malignant. If pathology reveals basal cell or
+                squamous
+                cell cancer, complete excision is usually the only surgery needed. Malignant melanoma is more
+                aggressive and may
+                require further surgery or systemic treatment.</p>
+
+              <p><strong>Recurrence and Spread:</strong> Skin cancers can recur after excision. Aggressive cancers,
+                especially
+                melanoma, may spread to other areas of the body and can be life-threatening.</p>
+
+              <h2>Alternatives</h2>
+              <p>Benign lesions may be left untreated with little risk. Suspicious or proven cancers may also be
+                treated with
+                electro-desiccation, cautery, X-ray therapy, anti-cancer creams, peels, or laser resurfacing when
+                appropriate.</p>
+            </section>
+
+            <!-- Pages 3–4 -->
+            <section class="page">
+
+              <h1>Applicable Health Factors</h1>
+
+              <h2>Consent for Special Medical Conditions Not Applicable</h2>
+              <p>Instructions for special medical conditions are not necessary.</p>
+            </section>
+
+            <section class="page">
+
+              <h1>Anesthesia &amp; Other Information</h1>
+
+              <h2>General Anesthesia</h2>
+              <p>When general anesthesia is used, you will be asleep and under the care of an anesthesiologist
+                throughout the
+                operation. You will be connected to monitors and an intravenous catheter. After breathing pure oxygen,
+                a
+                quick-acting sedative will be administered. An endotracheal tube may be placed to ensure that
+                breathing is
+                unimpeded.</p>
+
+              <p>Modern monitoring equipment continuously tracks oxygen level, carbon dioxide, anesthetic gas, heart
+                rate, and
+                blood pressure. The anesthesiologist will focus on your safety throughout the procedure and will treat
+                significant
+                changes immediately.</p>
+
+              <p>Your anesthesiologist will discuss the specific risks of general anesthesia before surgery.</p>
+
+              <h2>Other Risks</h2>
+              <p>The common and less common risks of surgery have been outlined in this packet. Not every possible
+                complication
+                can be listed. A problem may occur even if it is not specifically discussed here.</p>
+
+              <p>I acknowledge that the risks and complications of surgery have been explained and discussed with me
+                in detail by
+                Dr. myProviderLastName and the nursing staff. I have had an opportunity to ask questions and have
+                received answers
+                to my
+                concerns.</p>
+
+              <p>
+                Signature: <span class="signature-line"></span>
+                &nbsp; Date: <span class="signature-line" style="min-width:130px"></span>
+              </p>
+              <p>
+                Preoperative Nurse Signature:
+                <span class="signature-line" style="min-width:380px"></span>
+              </p>
+            </section>
+
+            <!-- Pages 5–7 -->
+            <section class="page">
+              <h1>Consent for Surgery</h1>
+
+
+              <p>
+                I, <strong>myPatientName</strong>, desire <strong>myProviderFirstName myProviderLastName, M.D.</strong>,
+                and such assistants as
+                may be
+                assigned by myProviderPronoun, to perform the elective procedure(s) of:
+              </p>
+
+              <div class="notice center">
+                <strong>myProcedureTitle1</strong><br />
+                <strong>myProcedureTitle2</strong>
+              </div>
+
+              <p>The nature and purpose of the operation(s), possible alternative methods of treatment, including no
+                treatment/surgery, risks, and possible complications have been fully explained to me by
+                myProviderFirstName myProviderLastName,
+                M.D. during my
+                preoperative consultation.</p>
+
+              <p>I have been advised that all surgery involves general risks, including but not limited to bleeding,
+                infection,
+                nerve or tissue damage and, rarely, cardiac arrest, death, or other serious bodily injury. I
+                acknowledge that no
+                guarantees or assurances have been made regarding the results that may be obtained.</p>
+
+              <p>I understand that anesthesia carries risks. I consent to administration of anesthesia by
+                myProviderFirstName myProviderLastName,
+                M.D. or a
+                qualified anesthesiologist and to the use of anesthetics deemed advisable.</p>
+
+              <p>I understand that unforeseen conditions may be revealed during the operation that necessitate
+                extension of the
+                original procedure. I authorize my doctor and/or selected assistants to perform necessary and
+                desirable
+                procedures, including services of pathologists, radiologists, or a laboratory.</p>
+
+              <p>I understand that computer-generated documents or electronically altered images, if used, are for
+                illustration
+                and discussion only and do not provide an expressed or implied warranty as to final appearance.</p>
+
+              <p>I give permission for photographs to be taken before, during, and after surgery for documentation
+                purposes only.
+              </p>
+
+              <p>I agree to keep my doctor informed of changes in my permanent address and to cooperate with aftercare
+                until
+                discharged from care.</p>
+
+              <p>By signing this consent, I certify that I understand the risks, benefits, and alternatives to my
+                procedure(s) and
+                that I have discussed them with myProviderFirstName myProviderLastName, M.D.</p>
+
+              <hr />
+
+              <p>Please do not sign this consent form if you have questions regarding your procedure(s). Advise a
+                staff member so
+                arrangements can be made for myProviderFirstName myProviderLastName, M.D. to discuss your concerns.</p>
+
+              <p>
+                Signature: <span class="signature-line"></span>
+                &nbsp; Date: <span class="signature-line" style="min-width:130px"></span>
+              </p>
+
+              <p>
+                Witness: <span class="signature-line"></span>
+                &nbsp; Relationship: <span class="signature-line" style="min-width:180px"></span>
+              </p>
+            </section>
+
+            <section class="page">
+              <h1>Emotional &amp; Physical Reactions</h1>
+
+              <h2>Emotional Roller Coaster After Cosmetic Surgery</h2>
+              <p>Cosmetic surgery affects each person differently. The following is a general outline of feelings
+                patients may
+                experience during recovery:</p>
+
+              <table>
+                <thead>
+                  <tr>
+                    <th>Timeframe</th>
+                    <th>Common Reactions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Immediately After Surgery</td>
+                    <td>Feeling “zonked,” tired, scared, irritated, impatient, or uncertain about what comes next.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>First Week</td>
+                    <td>Low energy, bruising, swelling, discomfort, emotional sensitivity, and possible sadness or
+                      frustration.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Sd Week</td>
+                    <td>Gradual improvement in energy and appearance. Some patients begin to feel good, while others
+                      may have
+                      delayed emotional reactions.</td>
+                  </tr>
+                  <tr>
+                    <td>Third Week and Beyond</td>
+                    <td>Increasing confidence, improved appearance, positive reactions from others, and continued
+                      healing.</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <h3>Recovery Support</h3>
+              <p>Do not plan taxing activities for at least a week after surgery. You may tire easily, want to rest
+                more often,
+                and find usual activities more difficult. Bruising, swelling, tiredness, and discomfort during the
+                first few days
+                are expected.</p>
+
+              <p>Select a supportive caregiver who will be warm, caring, and available to help. The support person may
+                also become
+                tired by the end of the first week and may need additional assistance.</p>
+
+              <h3>Physical Healing Curve</h3>
+              <ul>
+                <li><strong>Days 1–3:</strong> Swelling, bruising, and discomfort are often most noticeable.</li>
+                <li><strong>1 Week:</strong> Bruising begins to improve; stitches may be removed depending on
+                  procedure.</li>
+                <li><strong>2–3 Weeks:</strong> Continued decrease in bruising and swelling; energy often improves.
+                </li>
+                <li><strong>1 Month:</strong> Appearance often looks better, though tightness and healing may
+                  continue.</li>
+                <li><strong>3 Months to 1 Year:</strong> Nature's healing process continues; scars and swelling
+                  continue to
+                  mature.</li>
+              </ul>
+
+              <div class="footer">End of General Pre-Op Packet</div>
+            </section>
+
+          </main>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</body>
+
+</html>

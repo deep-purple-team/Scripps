@@ -1,0 +1,20 @@
+//takes three parameters from the calling script
+params part1filename, part2filename, outputfilename
+
+put quote&ResourcePath("printandcombine.py")&quote into myPythonScript
+put quote&ResourcePath(part1filename)&quote into myArgument1
+put quote&ResourcePath(part2filename)&quote into myArgument2
+put quote&ResourcePath(outputfilename)&quote into myArgument3
+put <<"C:\Program Files\Python312\python.exe" >>& myPythonScript && myArgument1 && myArgument2 && myArgument3 into myCommand
+
+
+--put <<c: && python "c:/ScriptRepositories/DavesSupportSuite/DavesSupportSuite.suite/Resources/write_hello.py" "c:/ScriptRepositories/Scripps/Scripts4Scripps.suite/Resources">> into myCommand
+put quote &ResourcePath("output.txt")&quote into outputFile
+log "This script will create an output file:"&&outputFile
+put myCommand  &" > " & outputFile & " 2>&1" into CommandExecute //the 2>&1 sends both the STDOUT and STDERR to the output file
+log CommandExecute //To make sure everything looks correct
+wait 5
+shell "c:\windows\system32\cmd.exe",<</c ">>& CommandExecute &<<">>
+wait 10
+
+--python printandcombine.py first.html second.html output.pdf

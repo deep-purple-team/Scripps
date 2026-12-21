@@ -4,11 +4,38 @@ put JSONValue(file ResourcePath("mySpecificSurgicalRisks.json")) into mySpecific
 put JSONValue(file ResourcePath("mySpecificPostOperativeInstructions.json")) into mySpecificPostOperativeInstructionsJSON
 put JSONValue(file ResourcePath("mySpecificAsYouHealInstructions.json")) into mySpecificAsYouHealInstructionsJSON
 
+delete global myGeneralRiskBlock
 delete global mySpecificRiskBlock
 delete global mySpecificInstructionsBlock
 delete global mySpecificAsYouHealBlock
 
 -- put ("001", "002") into mySpecificSurgicalRisksIDs
+
+put JSONValue(file ResourcePath("GeneralSurgicalRisks.json")) into myGeneralSurgicalRisksJSON
+
+put !"<h2>General Surgical Risks</h2>" & newline after global myGeneralRiskBlock
+
+
+repeat with each item myCurrentGeneralRisk of myGeneralSurgicalRisksJSON.sections
+	
+	if myCurrentGeneralRisk.content is not empty then
+		put !"<div class=" & quote & !"instruction"  & quote !">" & newline after global myGeneralRiskBlock
+		put !"<strong>[[myCurrentGeneralRisk.heading]]</strong>" & newline after global myGeneralRiskBlock
+		put !"<div>[[myCurrentGeneralRisk.content]]</div>" & newline after global myGeneralRiskBlock
+		put !"</div>" & newline after global myGeneralRiskBlock
+	else
+		put !"<div class=" & quote & !"instruction"  & quote !">" & newline after global myGeneralRiskBlock
+		put !"<strong>[[myCurrentGeneralRisk.heading]]</strong>" & newline after global myGeneralRiskBlock
+		put !"<div>" & newline after global myGeneralRiskBlock
+		
+		repeat with each myCurrentRisk of myCurrentGeneralRisk.items
+			put !<<<span class="detailtitle">[[myCurrentRisk.name]]:</span> [[myCurrentRisk.description]]</br> >> & newline after global myGeneralRiskBlock
+		end repeat
+
+		put !"</div>" & newline after global myGeneralRiskBlock
+	end if
+	put !"</div>" & newline after global myGeneralRiskBlock
+end repeat
 
 repeat with each item myCurrentID of myIDs
 	
@@ -38,10 +65,10 @@ repeat with each item myCurrentID of myIDs
 		end if
 		put "There are this many lines in the block" && the number of lines of global mySpecificRiskBlock
 		
-		if repeatindex() rem 6 = 0 then
+		(* 		if repeatindex() rem 6 = 0 then
 			put !<<</section> >> & newline after global mySpecificRiskBlock
 			put !<<<section class="page"> >> & newline after global mySpecificRiskBlock
-		end if
+		end if *)
 	end repeat
 
 	put !<<</section> >> & newline after global mySpecificRiskBlock

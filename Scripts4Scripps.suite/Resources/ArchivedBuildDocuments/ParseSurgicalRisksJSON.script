@@ -1,3 +1,5 @@
+params myIDs
+
 put JSONValue(file ResourcePath("GeneralSurgicalRisks.json")) into myGeneralSurgicalRisksJSON
 
 put !"<h2>General Surgical Risks</h2>" & newline after global myGeneralRiskBlock

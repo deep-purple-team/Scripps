@@ -26,11 +26,11 @@
  </script>
  <script name="Primary_CreatePreoperativeBooklet">
   <LastStatus>Success</LastStatus>
-  <NumberOfRuns>65</NumberOfRuns>
-  <NumberOfFails>5</NumberOfFails>
+  <NumberOfRuns>97</NumberOfRuns>
+  <NumberOfFails>8</NumberOfFails>
   <FirstRun>2026-11-10 17:38:19 -0500</FirstRun>
-  <LastRun>2026-12-17 16:28:37 -0500</LastRun>
-  <TotalTimeOnSuccess>2233.563000</TotalTimeOnSuccess>
+  <LastRun>2026-12-21 10:11:15 -0500</LastRun>
+  <TotalTimeOnSuccess>2946.239000</TotalTimeOnSuccess>
  </script>
  <script name="Sandbox">
   <LastStatus>Success</LastStatus>

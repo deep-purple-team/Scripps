@@ -1,17 +1,39 @@
-﻿global mySpecificRiskBlock,mySpecificInstructionsBlock,mySpecificAsYouHealBlock
+﻿(*
+Primary script for generating preoperative booklet packets.
 
+It reads patient and procedure data from the Plastic_consents.xlsx resource,
+skips records that are not ready or have already been processed, builds HTML
+versions of the two booklet parts, and combines them into a PDF.
+*)
+
+-- These blocks are populated by the ParseSurgicalRisksJSONV2 script.
+global myGeneralRiskBlock,mySpecificRiskBlock,mySpecificInstructionsBlock,mySpecificAsYouHealBlock
+
+-- Open the Excel workbook for read/write access and report the number of records.
 set myConnectionString to {type:"Excel", file:ResourcePath("Plastic_consents.xlsx"),writeable:yes}
 put the number of records of myConnectionString into recordCount
 log "The number of records in this spreadsheet is" && recordCount
 
+-- Process each spreadsheet row by reference so the generated status can be saved.
 repeat with each item myCurrentRecord in (the records of myConnectionString) by reference
-	--repeat with each item myCurrentRecord of (each of the records of myConnectionString) by reference
-	// Populates specific surgical risk, specific post operative instructions, and specific as you heal instructions
-	if myCurrentRecord.readyforprint is false then next repeat
+	-- Skip records that are not approved for printing.
+	if myCurrentRecord.readyforprint is false then
+		log "This document is not ready to print"
+		next repeat
+	end if
+
+	-- Avoid recreating packets for records that were generated previously.
+	if myCurrentRecord.status is "generated" then
+		log "This document has already been generated."
+		next repeat
+	end if
+	
+	-- Build a list of risk-factor IDs for the JSON parsing script.
 	set myIDList to []
 	insert myCurrentRecord.RiskFactorID1 into myIDList
 	if myCurrentRecord.RiskFactorID2 is not empty then insert myCurrentRecord.RiskFactorID2 after myIDList
 	log "My ID List is:" && myIDList
+	-- The parser populates the global risk and instruction blocks.
 	run "ParseSurgicalRisksJSONV2" myIDList
 	
 	// Creates a property list of the values in the current record to be used for replacement in the template
@@ -29,26 +51,27 @@ repeat with each item myCurrentRecord in (the records of myConnectionString) by 
 		myProviderStreetAddress: myCurrentRecord.ProviderStreetAddress,
 		myProviderCSZ: myCurrentRecord.ProviderCSZ,
 		myProviderPhoneNumber: myCurrentRecord.ProviderPhone,
-		myProviderPronoun1: item 1 of (myCurrentRecord.ProviderPronoun split by "|"), -- the pronouns are stored in the spreadsheet as a single string separated by a pipe character, so we split the string into a list and take the first item for the first pronoun
-		myProviderPronoun2: item 2 of (myCurrentRecord.ProviderPronoun split by "|") -- the pronouns are stored in the spreadsheet as a single string separated by a pipe character, so we split the string into a list and take the second item for the second pronoun
+		-- Pronouns are stored together, separated by a pipe; select each pronoun separately.
+		myProviderPronoun1: item 1 of (myCurrentRecord.ProviderPronoun split by "|"),
+		myProviderPronoun2: item 2 of (myCurrentRecord.ProviderPronoun split by "|")
 	} into myReplacementList
-	
-	put {
-		mySpecificRiskBlock: mySpecificRiskBlock,
-		mySpecificInstructionsBlock: mySpecificInstructionsBlock,
-		mySpecificAsYouHealBlock: mySpecificAsYouHealBlock
-	} into myReplacementBlocksList
 	
 	
 	Log "Creating a pre operative packet for" && myCurrentRecord.PatientFirstName && myCurrentRecord.PatientLastName
-	put trimall(merge("Consent form for [[myCurrentRecord.PatientFirstName]] [[myCurrentRecord.PatientLastName]]_[[myCurrentRecord.ProcedureDate]]_Part1.html"),"*/<>") into myPart1FileName -- creates a filename that is safe for the filesystem by removing any characters that are not allowed in filenames
-	put trimall(merge("Consent form for [[myCurrentRecord.PatientFirstName]] [[myCurrentRecord.PatientLastName]]_[[myCurrentRecord.ProcedureDate]]_Part2.html"),"*/<>") into myPart2FileName -- creates a filename that is safe for the filesystem by removing any characters that are not allowed in filenames
-	put trimall(merge("Consent form for [[myCurrentRecord.PatientFirstName]] [[myCurrentRecord.PatientLastName]]_[[myCurrentRecord.ProcedureDate]].pdf"),"*/<>") into myOutputFileName -- creates a filename that is safe for the filesystem by removing any characters that are not allowed in filenames
+	-- Build distinct filenames for the two HTML parts and the combined PDF.
+	-- trimall removes filesystem-prohibited characters from the merged patient names and date.
+	put trimall(merge("PreOperativeBooklet_[[myCurrentRecord.PatientFirstName]]_[[myCurrentRecord.PatientLastName]]_[[myCurrentRecord.ProcedureDate]]_Part1.html"),"*/<>") into myPart1FileName
+	put trimall(merge("PreOperativeBooklet_[[myCurrentRecord.PatientFirstName]]_[[myCurrentRecord.PatientLastName]]_[[myCurrentRecord.ProcedureDate]]_Part2.html"),"*/<>") into myPart2FileName
+	put trimall(merge("PreOperativeBooklet_[[myCurrentRecord.PatientFirstName]]_[[myCurrentRecord.PatientLastName]]_[[myCurrentRecord.ProcedureDate]].pdf"),"*/<>") into myOutputFileName
 	
 	
-	put file ResourcePath("Pre-opPacketPart1V2_template.html") into myPart1TempFile -- loads the template file into a variable to be used for replacement
-	put file ResourcePath("Pre-opPacketPart2V2_template.html") into myPart2TempFile -- loads the template file into a variable to be used for replacement
+	-- Load each HTML template into memory before inserting record-specific content.
+	put file ResourcePath("Pre-opPacketPart1_template.html") into myPart1TempFile
+	put file ResourcePath("Pre-opPacketPart2_template.html") into myPart2TempFile
 	
+	-- Insert the general and procedure-specific parsed content into both template parts.
+	replace every instance of "myGeneralRiskBlock" in myPart1TempFile with myGeneralRiskBlock
+	replace every instance of "myGeneralRiskBlock" in myPart2TempFile with myGeneralRiskBlock
 	replace every instance of "mySpecificRiskBlock" in myPart1TempFile with mySpecificRiskBlock
 	replace every instance of "mySpecificRiskBlock" in myPart2TempFile with mySpecificRiskBlock
 	replace every instance of "mySpecificInstructionsBlock" in myPart1TempFile with mySpecificInstructionsBlock
@@ -56,7 +79,7 @@ repeat with each item myCurrentRecord in (the records of myConnectionString) by 
 	replace every instance of "mySpecificAsYouHealBlock" in myPart1TempFile with mySpecificAsYouHealBlock
 	replace every instance of "mySpecificAsYouHealBlock" in myPart2TempFile with mySpecificAsYouHealBlock
 	
-	// Replaces the placeholders in the template with the values from the current record
+	-- Replace every remaining placeholder with its matching spreadsheet value.
 	repeat with each myCurrentReplacement in the keys of myReplacementList
 		log "Now replacing" && myReplacementList.(myCurrentReplacement)
 		put -
@@ -64,24 +87,15 @@ repeat with each item myCurrentRecord in (the records of myConnectionString) by 
 		replace every instance of myCurrentReplacement in myPart2TempFile with myReplacementList.(myCurrentReplacement)
 	end repeat
 	
-	// Replaces the placeholders in the template with the values from the current record
-	(* 	repeat with each myCurrentReplacement in the keys of myReplacementBlocksList
-		log "Now replacing" && myReplacementBlocksList.(myCurrentReplacement)
-		put -
-		replace every instance of myCurrentReplacement in myPart1TempFile with myReplacementList.(myCurrentReplacement)
-		replace every instance of myCurrentReplacement in myPart2TempFile with myReplacementList.(myCurrentReplacement)
-	end repeat *)
 	
-	
-	
-	
-	
-	// Saves the modified template as a new HTML file with a unique filename based on the current record's values
+	-- Save the completed HTML parts under this patient's generated filenames.
 	put myPart1TempFile into file ResourcePath(myPart1FileName)
 	put myPart2TempFile into file ResourcePath(myPart2FileName)
 	
+	-- Convert the two HTML parts into the final PDF packet.
 	Run "GenerateBookletPDF" myPart1FileName, myPart2FileName, myOutputFileName
 	
+	-- Mark the spreadsheet record so it will not be regenerated on later runs.
 	put "generated" into myCurrentRecord.status
 	
 end repeat

@@ -1,0 +1,30 @@
+// Receive the two HTML source files and the desired PDF filename from the calling script.
+params part1filename, part2filename, outputfilename
+
+// Allow the caller's file-write operations to finish before starting the conversion.
+Log "Waiting for HTML files to complete"
+wait 5
+
+// Clear the previous batch command so this run starts with a clean execute.bat file.
+put "" into file ResourcePath("execute.bat")
+
+// Quote the Python executable and script path to handle spaces in Windows paths.
+put quote&"C:\Program Files\Python312\python.exe"&quote&&quote&ResourcePath("printandcombine.py")&quote into myPythonScript
+
+// Build quoted arguments that point to the HTML files and final PDF.
+put quote&ResourcePath(part1filename)&quote into myArgument1
+put quote&ResourcePath(part2filename)&quote into myArgument2
+put quote&ResourcePath(outputfilename)&quote into myArgument3
+
+// Assemble the complete Python command in the order expected by printandcombine.py.
+put myPythonScript && myArgument1 && myArgument2 && myArgument3 into myCommand
+
+// Redirect Python's standard output and errors to output.txt for later review.
+put quote &ResourcePath("output.txt")&quote into outputFile
+log "This script will create an output file:"&&outputFile
+put myCommand  &" > " & outputFile & " 2>&1" into myCommandExecute
+Log myCommandExecute
+
+// Save the complete command for Windows to execute and keep output.txt as the run log.
+put myCommandExecute into file ResourcePath("execute.bat")
+

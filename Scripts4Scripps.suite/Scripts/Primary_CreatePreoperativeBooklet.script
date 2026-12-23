@@ -14,6 +14,9 @@ set myConnectionString to {type:"Excel", file:ResourcePath("Plastic_consents.xls
 put the number of records of myConnectionString into recordCount
 log "The number of records in this spreadsheet is" && recordCount
 
+// Clear the previous batch command from the GenerateBookletPDF script so this run starts with a clean execute.bat file.
+put "echo" & newline  into file ResourcePath("execute.bat")
+
 -- Process each spreadsheet row by reference so the generated status can be saved.
 repeat with each item myCurrentRecord in (the records of myConnectionString) by reference
 	-- Skip records that are not approved for printing.
